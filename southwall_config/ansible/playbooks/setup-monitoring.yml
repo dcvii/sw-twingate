@@ -1,0 +1,117 @@
+---
+# Southwall Homelab - Monitoring Setup Playbook
+# Sets up node_exporter and basic monitoring on all servers
+
+- name: Setup monitoring infrastructure
+  hosts: all
+  become: no  # We'll use become per task where needed
+  gather_facts: yes
+  
+  vars:
+    node_exporter_version: "1.9.1"
+    node_exporter_port: 9100
+    
+  tasks:
+    - name: Ubuntu - Install node_exporter
+      when: ansible_os_family == "Debian"
+      block:
+        - name: Download node_exporter
+          get_url:
+            url: "https://github.com/prometheus/node_exporter/releases/download/v{{ node_exporter_version }}/node_exporter-{{ node_exporter_version }}.linux-amd64.tar.gz"
+            dest: "/tmp/node_exporter-{{ node_exporter_version }}.linux-amd64.tar.gz"
+            
+        - name: Extract node_exporter
+          unarchive:
+            src: "/tmp/node_exporter-{{ node_exporter_version }}.linux-amd64.tar.gz"
+            dest: "/tmp"
+            remote_src: yes
+            
+        - name: Create /usr/local/bin directory
+          shell: "echo '{{ ansible_become_pass }}' | sudo -S mkdir -p /usr/local/bin && echo '{{ ansible_become_pass }}' | sudo -S chmod 755 /usr/local/bin"
+            
+        - name: Copy node_exporter binary
+          shell: |
+            echo '{{ ansible_become_pass }}' | sudo -S cp /tmp/node_exporter-{{ node_exporter_version }}.linux-amd64/node_exporter /usr/local/bin/node_exporter
+            echo '{{ ansible_become_pass }}' | sudo -S chmod 755 /usr/local/bin/node_exporter
+            echo '{{ ansible_become_pass }}' | sudo -S chown root:root /usr/local/bin/node_exporter
+            
+        - name: Create node_exporter user
+          shell: "echo '{{ ansible_become_pass }}' | sudo -S useradd --system --shell /bin/false --home /var/lib/node_exporter --no-create-home node_exporter || true"
+            
+        - name: Unmask node_exporter service
+          shell: "echo '{{ ansible_become_pass }}' | sudo -S systemctl unmask node_exporter || true"
+            
+        - name: Create systemd service file
+          shell: |
+            cat << 'EOF' | echo '{{ ansible_become_pass }}' | sudo -S tee /etc/systemd/system/node_exporter.service > /dev/null
+            [Unit]
+            Description=Node Exporter
+            Wants=network-online.target
+            After=network-online.target
+            
+            [Service]
+            User=node_exporter
+            Group=node_exporter
+            Type=simple
+            ExecStart=/usr/local/bin/node_exporter --web.listen-address=:{{ node_exporter_port }}
+            Restart=always
+            RestartSec=3
+            
+            [Install]
+            WantedBy=multi-user.target
+            EOF
+            
+        - name: Reload systemd and enable node_exporter
+          shell: |
+            echo '{{ ansible_become_pass }}' | sudo -S systemctl daemon-reload
+            echo '{{ ansible_become_pass }}' | sudo -S systemctl enable node_exporter
+            echo '{{ ansible_become_pass }}' | sudo -S systemctl start node_exporter
+            
+    - name: macOS - Install node_exporter via homebrew
+      when: ansible_os_family == "Darwin"
+      block:
+        - name: Check if Homebrew is installed
+          stat:
+            path: /opt/homebrew/bin/brew
+          register: homebrew_installed
+          
+        - name: Set brew path for Apple Silicon
+          set_fact:
+            brew_path: "/opt/homebrew/bin/brew"
+          when: homebrew_installed.stat.exists
+          
+        - name: Check if Homebrew is installed (Intel)
+          stat:
+            path: /usr/local/bin/brew
+          register: homebrew_intel_installed
+          when: not homebrew_installed.stat.exists
+          
+        - name: Set brew path for Intel
+          set_fact:
+            brew_path: "/usr/local/bin/brew"
+          when: homebrew_intel_installed.stat.exists | default(false)
+            
+        - name: Install node_exporter
+          command: "{{ brew_path }} install node_exporter"
+          when: brew_path is defined
+          register: brew_install_result
+          changed_when: "'already installed' not in brew_install_result.stdout"
+            
+        - name: Start node_exporter service
+          command: "{{ brew_path }} services start node_exporter"
+          when: brew_path is defined
+          ignore_errors: yes
+          
+    - name: Verify node_exporter is running
+      uri:
+        url: "http://{{ ansible_default_ipv4.address }}:{{ node_exporter_port }}/metrics"
+        method: GET
+        timeout: 10
+      register: metrics_check
+      retries: 3
+      delay: 5
+      
+    - name: Display metrics endpoint status
+      debug:
+        msg: "Node exporter metrics available at http://{{ ansible_default_ipv4.address }}:{{ node_exporter_port }}/metrics"
+

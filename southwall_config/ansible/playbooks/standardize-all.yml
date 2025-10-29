@@ -1,0 +1,143 @@
+---
+# Southwall Homelab - Master Standardization Playbook
+# Orchestrates complete standardization of all nodes in the homelab
+
+- name: Southwall Homelab Complete Standardization
+  hosts: localhost
+  gather_facts: no
+  vars:
+    # Control which phases to run
+    run_software_install: true
+    run_system_config: true
+    run_docker_setup: false  # Set to true if you want Docker on all nodes
+    run_monitoring_verify: true
+    run_system_info_collect: true
+    
+    # Optional features
+    enable_firewall: false
+    perform_system_updates: false
+    pull_docker_images: false
+    
+  tasks:
+    - name: Display standardization plan
+      debug:
+        msg: |
+          🚀 SOUTHWALL HOMELAB STANDARDIZATION PLAN
+          =========================================
+          
+          Phases to execute:
+          {% if run_software_install %}
+          ✅ Software Installation (common packages across all nodes)
+          {% endif %}
+          {% if run_system_config %}
+          ✅ System Configuration (users, directories, security)
+          {% endif %}
+          {% if run_docker_setup %}
+          ✅ Docker Setup (containerization platform)
+          {% endif %}
+          {% if run_monitoring_verify %}
+          ✅ Monitoring Verification (node_exporter status check)
+          {% endif %}
+          {% if run_system_info_collect %}
+          ✅ System Information Collection (hardware inventory update)
+          {% endif %}
+          
+          Target Infrastructure:
+          - Ubuntu Servers: gold, iron, brass, stinger
+          - macOS Servers: gladius, mace, kopis
+          
+          Optional Features:
+          - Firewall Configuration: {{ 'Enabled' if enable_firewall else 'Disabled' }}
+          - System Updates: {{ 'Enabled' if perform_system_updates else 'Disabled' }}
+          - Docker Image Pulls: {{ 'Enabled' if pull_docker_images else 'Disabled' }}
+          
+          Starting standardization in 5 seconds...
+          
+    - name: Pause for review
+      pause:
+        seconds: 5
+
+# Phase 1: Software Installation
+- import_playbook: software-standards.yml
+  when: hostvars['localhost']['run_software_install'] | default(true)
+  vars:
+    install_docker: "{{ hostvars['localhost']['run_docker_setup'] | default(false) }}"
+
+# Phase 2: System Configuration  
+- import_playbook: system-config.yml
+  when: hostvars['localhost']['run_system_config'] | default(true)
+  vars:
+    configure_firewall: "{{ hostvars['localhost']['enable_firewall'] | default(false) }}"
+    perform_updates: "{{ hostvars['localhost']['perform_system_updates'] | default(false) }}"
+
+# Phase 3: Docker Setup (if enabled)
+- import_playbook: docker-setup.yml
+  when: hostvars['localhost']['run_docker_setup'] | default(false)
+  vars:
+    pull_common_images: "{{ hostvars['localhost']['pull_docker_images'] | default(false) }}"
+
+# Phase 4: Monitoring Verification
+- name: Verify monitoring infrastructure
+  hosts: all
+  gather_facts: no
+  when: hostvars['localhost']['run_monitoring_verify'] | default(true)
+  tasks:
+    - name: Check node_exporter status
+      uri:
+        url: "http://{{ ansible_host }}:9100/metrics"
+        method: GET
+        timeout: 10
+      register: monitoring_check
+      ignore_errors: yes
+      
+    - name: Display monitoring status
+      debug:
+        msg: |
+          Monitoring Status for {{ inventory_hostname }}:
+          - Endpoint: http://{{ ansible_host }}:9100
+          - Status: {{ 'ACTIVE' if monitoring_check.status == 200 else 'INACTIVE' }}
+          - Response: {{ monitoring_check.status | default('No Response') }}
+
+# Phase 5: System Information Collection
+- import_playbook: system-info.yml
+  when: hostvars['localhost']['run_system_info_collect'] | default(true)
+
+# Final Summary
+- name: Standardization Summary
+  hosts: localhost
+  gather_facts: no
+  tasks:
+    - name: Display completion summary
+      debug:
+        msg: |
+          🎉 SOUTHWALL HOMELAB STANDARDIZATION COMPLETE!
+          ===============================================
+          
+          ✅ All configured nodes have been standardized with:
+             - Common software packages installed
+             - System configurations applied  
+             - Monitoring infrastructure verified
+             - Hardware inventory updated
+          {% if hostvars['localhost']['run_docker_setup'] | default(false) %}
+             - Docker platform deployed
+          {% endif %}
+          
+          📊 Next Steps:
+          1. Review system information in /tmp/southwall_facts/
+          2. Verify all monitoring endpoints are accessible
+          3. Consider deploying application-specific playbooks
+          4. Set up automated backup strategies
+          
+          🔧 Available Commands:
+          # Test all monitoring endpoints
+          ansible all -m uri -a "url=http://{{ ansible_host }}:9100/metrics method=GET timeout=5" --one-line
+          
+          # Check system status across all nodes
+          ansible all -m setup -a "gather_subset=!all,network,hardware"
+          
+          # Run individual standardization phases
+          ansible-playbook ansible/playbooks/software-standards.yml
+          ansible-playbook ansible/playbooks/system-config.yml --extra-vars "configure_firewall=true"
+          ansible-playbook ansible/playbooks/docker-setup.yml --extra-vars "pull_common_images=true"
+          
+          Infrastructure Status: STANDARDIZED ✨

@@ -1,0 +1,4 @@
+default_site: southwall
+default_tenant: homelab
+token: your-api-token-here
+url: https://your-netbox-instance.com

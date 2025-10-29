@@ -1,0 +1,45 @@
+# Prometheus configuration for Southwall homelab
+global:
+  scrape_interval: 15s
+  evaluation_interval: 15s
+
+rule_files:
+  # Add any rule files here
+  # - "rules/*.yml"
+
+scrape_configs:
+  # Prometheus itself
+  - job_name: 'prometheus'
+    static_configs:
+      - targets: ['localhost:9090']
+
+  # Node exporters for Ubuntu servers
+  # TODO: Update with actual server IPs/hostnames
+  - job_name: 'ubuntu-nodes'
+    static_configs:
+      - targets:
+        # Example entries - replace with actual server details
+        # - 'ubuntu-server-1:9100'
+        # - 'ubuntu-server-2:9100'
+        # - 'ubuntu-server-3:9100'
+        # - 'ubuntu-server-4:9100'
+
+  # macOS servers (alternative exporters)
+  # TODO: Update with actual server IPs/hostnames  
+  - job_name: 'macos-nodes'
+    static_configs:
+      - targets:
+        # Example entries - replace with actual server details
+        # - 'macos-server-1:9100'  # if using node_exporter
+        # - 'macos-server-2:9100'  # or alternative macOS exporter
+
+  # Additional exporters can be added here
+  # Examples:
+  # - job_name: 'blackbox'
+  #   static_configs:
+  #     - targets: ['localhost:9115']
+  # 
+  # - job_name: 'docker'
+  #   static_configs:
+  #     - targets: ['localhost:9323']
+

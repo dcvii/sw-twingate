@@ -1,0 +1,115 @@
+---
+# Southwall Homelab - Standardized Software Installation
+# Template for deploying software consistently across all nodes
+
+- name: Install standard software packages
+  hosts: all
+  become: no  # Use manual sudo per established pattern
+  gather_facts: yes
+  
+  vars:
+    # Standard software packages to install on all systems
+    common_packages:
+      - git
+      - curl
+      - wget
+      - htop
+      - tree
+      - rsync
+      - unzip
+      
+    # Ubuntu-specific packages
+    ubuntu_packages:
+      - build-essential
+      - python3-pip
+      - python3-venv
+      - apt-transport-https
+      - ca-certificates
+      - gnupg
+      - lsb-release
+      - software-properties-common
+      
+    # macOS-specific packages
+    macos_packages:
+      - python3
+      - node
+      - jq
+      - watch
+      - gnu-sed
+      - gnu-tar
+      - uv
+      
+  tasks:
+    # Ubuntu Standardization Block
+    - name: Ubuntu - Standardize system packages
+      when: ansible_os_family == "Debian"
+      block:
+        - name: Update package cache
+          shell: "echo '{{ ansible_become_pass }}' | sudo -S apt update"
+          
+        - name: Install common packages
+          shell: "echo '{{ ansible_become_pass }}' | sudo -S apt install -y {{ item }}"
+          loop: "{{ common_packages + ubuntu_packages }}"
+          
+        - name: Ensure Python 3 is default
+          shell: |
+            echo '{{ ansible_become_pass }}' | sudo -S update-alternatives --install /usr/bin/python python /usr/bin/python3 1
+          ignore_errors: yes
+          
+        - name: Install Docker (if needed)
+          shell: |
+            curl -fsSL https://download.docker.com/linux/ubuntu/gpg | echo '{{ ansible_become_pass }}' | sudo -S gpg --dearmor -o /usr/share/keyrings/docker-archive-keyring.gpg
+            echo "deb [arch=$(dpkg --print-architecture) signed-by=/usr/share/keyrings/docker-archive-keyring.gpg] https://download.docker.com/linux/ubuntu $(lsb_release -cs) stable" | echo '{{ ansible_become_pass }}' | sudo -S tee /etc/apt/sources.list.d/docker.list > /dev/null
+            echo '{{ ansible_become_pass }}' | sudo -S apt update
+            echo '{{ ansible_become_pass }}' | sudo -S apt install -y docker-ce docker-ce-cli containerd.io
+          when: install_docker | default(false)
+          
+    # macOS Standardization Block  
+    - name: macOS - Standardize system packages
+      when: ansible_os_family == "Darwin"
+      block:
+        - name: Detect Homebrew installation
+          stat:
+            path: "{{ item }}"
+          register: brew_paths
+          loop:
+            - /opt/homebrew/bin/brew  # Apple Silicon
+            - /usr/local/bin/brew     # Intel
+            
+        - name: Set brew path
+          set_fact:
+            brew_path: "{{ item.item }}"
+          when: item.stat.exists
+          loop: "{{ brew_paths.results }}"
+          
+        - name: Install common packages via Homebrew
+          command: "{{ brew_path }} install {{ item }}"
+          loop: "{{ common_packages + macos_packages }}"
+          register: brew_install_result
+          changed_when: "'already installed' not in brew_install_result.stdout"
+          failed_when: false
+          
+        - name: Install Docker Desktop (if needed)
+          command: "{{ brew_path }} install --cask docker"
+          when: install_docker | default(false)
+          register: docker_install_result
+          changed_when: "'already installed' not in docker_install_result.stdout"
+          failed_when: false
+          
+    # Verification Tasks
+    - name: Verify Python installation
+      command: python3 --version
+      register: python_version
+      
+    - name: Verify Git installation
+      command: git --version
+      register: git_version
+      
+    - name: Display installation results
+      debug:
+        msg: |
+          Software installation completed for {{ inventory_hostname }}:
+          - Python: {{ python_version.stdout }}
+          - Git: {{ git_version.stdout }}
+          - OS: {{ ansible_os_family }}
+          - Architecture: {{ ansible_architecture }}

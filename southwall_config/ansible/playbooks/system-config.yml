@@ -1,0 +1,137 @@
+---
+# Southwall Homelab - System Configuration Standardization
+# Standardizes system settings, security, and configurations across all nodes
+
+- name: Standardize system configurations
+  hosts: all
+  become: no  # Use manual sudo per established pattern
+  gather_facts: yes
+  
+  vars:
+    # Timezone configuration
+    system_timezone: "America/Los_Angeles"
+    
+    # SSH security settings
+    ssh_port: 22
+    allow_root_login: "no"
+    password_authentication: "no"
+    
+    # System users to create
+    system_users:
+      - name: ansible
+        groups: sudo
+        shell: /bin/bash
+        create_home: yes
+        
+    # Common directories to create
+    common_directories:
+      - /opt/homelab
+      - /var/log/homelab
+      - /etc/homelab
+      
+  tasks:
+    # System Time Configuration
+    - name: Set system timezone
+      shell: |
+        {% if ansible_os_family == "Debian" %}
+        echo '{{ ansible_become_pass }}' | sudo -S timedatectl set-timezone {{ system_timezone }}
+        {% else %}
+        echo '{{ ansible_become_pass }}' | sudo -S systemsetup -settimezone {{ system_timezone }}
+        {% endif %}
+      register: timezone_result
+      changed_when: false
+      
+    # User Management
+    - name: Ubuntu - Create system users
+      when: ansible_os_family == "Debian"
+      block:
+        - name: Create system users
+          shell: |
+            echo '{{ ansible_become_pass }}' | sudo -S useradd -m -s {{ item.shell }} {{ item.name }} || true
+            echo '{{ ansible_become_pass }}' | sudo -S usermod -aG {{ item.groups }} {{ item.name }}
+          loop: "{{ system_users }}"
+          
+    # Directory Structure
+    - name: Create standard directories
+      shell: |
+        echo '{{ ansible_become_pass }}' | sudo -S mkdir -p {{ item }}
+        echo '{{ ansible_become_pass }}' | sudo -S chmod 755 {{ item }}
+      loop: "{{ common_directories }}"
+      
+    # SSH Hardening (Ubuntu only for now)
+    - name: Ubuntu - Harden SSH configuration
+      when: ansible_os_family == "Debian"
+      block:
+        - name: Backup SSH config
+          shell: |
+            echo '{{ ansible_become_pass }}' | sudo -S cp /etc/ssh/sshd_config /etc/ssh/sshd_config.backup.{{ ansible_date_time.epoch }}
+          
+        - name: Configure SSH security settings
+          shell: |
+            echo '{{ ansible_become_pass }}' | sudo -S sed -i 's/#*Port .*/Port {{ ssh_port }}/' /etc/ssh/sshd_config
+            echo '{{ ansible_become_pass }}' | sudo -S sed -i 's/#*PermitRootLogin .*/PermitRootLogin {{ allow_root_login }}/' /etc/ssh/sshd_config
+            echo '{{ ansible_become_pass }}' | sudo -S sed -i 's/#*PasswordAuthentication .*/PasswordAuthentication {{ password_authentication }}/' /etc/ssh/sshd_config
+          notify: restart_ssh
+          
+    # System Updates
+    - name: Ubuntu - System updates
+      when: ansible_os_family == "Debian"
+      block:
+        - name: Update package cache
+          shell: "echo '{{ ansible_become_pass }}' | sudo -S apt update"
+          
+        - name: Upgrade packages
+          shell: "echo '{{ ansible_become_pass }}' | sudo -S apt upgrade -y"
+          when: perform_updates | default(false)
+          
+    - name: macOS - System updates
+      when: ansible_os_family == "Darwin"
+      block:
+        - name: Update Homebrew
+          command: "{{ brew_path | default('/opt/homebrew/bin/brew') }} update"
+          
+        - name: Upgrade Homebrew packages
+          command: "{{ brew_path | default('/opt/homebrew/bin/brew') }} upgrade"
+          when: perform_updates | default(false)
+          
+    # Security Configuration
+    - name: Configure firewall (Ubuntu)
+      when: ansible_os_family == "Debian"
+      block:
+        - name: Install ufw
+          shell: "echo '{{ ansible_become_pass }}' | sudo -S apt install -y ufw"
+          
+        - name: Configure ufw rules
+          shell: |
+            echo '{{ ansible_become_pass }}' | sudo -S ufw --force reset
+            echo '{{ ansible_become_pass }}' | sudo -S ufw default deny incoming
+            echo '{{ ansible_become_pass }}' | sudo -S ufw default allow outgoing
+            echo '{{ ansible_become_pass }}' | sudo -S ufw allow {{ ssh_port }}/tcp
+            echo '{{ ansible_become_pass }}' | sudo -S ufw allow 9100/tcp  # node_exporter
+          when: configure_firewall | default(false)
+          
+        - name: Enable ufw
+          shell: "echo '{{ ansible_become_pass }}' | sudo -S ufw --force enable"
+          when: configure_firewall | default(false)
+          
+    # System Information Collection
+    - name: Collect system configuration status
+      set_fact:
+        system_status:
+          hostname: "{{ ansible_hostname }}"
+          os: "{{ ansible_os_family }}"
+          version: "{{ ansible_distribution_version | default('N/A') }}"
+          architecture: "{{ ansible_architecture }}"
+          timezone: "{{ ansible_date_time.tz }}"
+          uptime: "{{ ansible_uptime_seconds }}"
+          
+    - name: Display configuration results
+      debug:
+        msg: |
+          System configuration completed for {{ inventory_hostname }}:
+          {{ system_status | to_nice_yaml }}
+          
+  handlers:
+    - name: restart_ssh
+      shell: "echo '{{ ansible_become_pass }}' | sudo -S systemctl restart ssh"
+      when: ansible_os_family == "Debian"

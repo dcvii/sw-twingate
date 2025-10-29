@@ -1,0 +1,136 @@
+---
+# Southwall Homelab - Docker Standardization
+# Installs and configures Docker across Ubuntu and macOS nodes
+
+- name: Install and configure Docker
+  hosts: all
+  become: no  # Use manual sudo per established pattern
+  gather_facts: yes
+  
+  vars:
+    # Docker configuration
+    docker_users:
+      - "{{ ansible_user }}"  # Add current user to docker group
+      
+    # Docker Compose version
+    docker_compose_version: "2.24.5"
+    
+    # Common Docker containers to pull (optional)
+    common_images:
+      - alpine:latest
+      - ubuntu:latest
+      - nginx:alpine
+      - postgres:15-alpine
+      
+  tasks:
+    # Ubuntu Docker Installation
+    - name: Ubuntu - Install Docker
+      when: ansible_os_family == "Debian"
+      block:
+        - name: Remove old Docker packages
+          shell: |
+            echo '{{ ansible_become_pass }}' | sudo -S apt remove -y docker docker-engine docker.io containerd runc || true
+          
+        - name: Install dependencies
+          shell: |
+            echo '{{ ansible_become_pass }}' | sudo -S apt update
+            echo '{{ ansible_become_pass }}' | sudo -S apt install -y ca-certificates curl gnupg lsb-release
+          
+        - name: Add Docker GPG key
+          shell: |
+            curl -fsSL https://download.docker.com/linux/ubuntu/gpg | echo '{{ ansible_become_pass }}' | sudo -S gpg --dearmor -o /usr/share/keyrings/docker-archive-keyring.gpg
+          
+        - name: Add Docker repository
+          shell: |
+            echo "deb [arch=$(dpkg --print-architecture) signed-by=/usr/share/keyrings/docker-archive-keyring.gpg] https://download.docker.com/linux/ubuntu $(lsb_release -cs) stable" | echo '{{ ansible_become_pass }}' | sudo -S tee /etc/apt/sources.list.d/docker.list > /dev/null
+          
+        - name: Install Docker packages
+          shell: |
+            echo '{{ ansible_become_pass }}' | sudo -S apt update
+            echo '{{ ansible_become_pass }}' | sudo -S apt install -y docker-ce docker-ce-cli containerd.io docker-buildx-plugin docker-compose-plugin
+          
+        - name: Start and enable Docker service
+          shell: |
+            echo '{{ ansible_become_pass }}' | sudo -S systemctl start docker
+            echo '{{ ansible_become_pass }}' | sudo -S systemctl enable docker
+          
+        - name: Add users to docker group
+          shell: |
+            echo '{{ ansible_become_pass }}' | sudo -S usermod -aG docker {{ item }}
+          loop: "{{ docker_users }}"
+          
+    # macOS Docker Installation
+    - name: macOS - Install Docker Desktop
+      when: ansible_os_family == "Darwin"
+      block:
+        - name: Detect Homebrew installation
+          stat:
+            path: "{{ item }}"
+          register: brew_paths
+          loop:
+            - /opt/homebrew/bin/brew  # Apple Silicon
+            - /usr/local/bin/brew     # Intel
+            
+        - name: Set brew path
+          set_fact:
+            brew_path: "{{ item.item }}"
+          when: item.stat.exists
+          loop: "{{ brew_paths.results }}"
+          
+        - name: Install Docker Desktop via Homebrew
+          command: "{{ brew_path }} install --cask docker"
+          register: docker_install_result
+          changed_when: "'already installed' not in docker_install_result.stdout"
+          failed_when: false
+          
+        - name: Start Docker Desktop
+          command: "open -a Docker"
+          ignore_errors: yes
+          
+    # Docker Configuration
+    - name: Create Docker daemon configuration
+      when: ansible_os_family == "Debian"
+      shell: |
+        echo '{{ ansible_become_pass }}' | sudo -S mkdir -p /etc/docker
+        cat << 'EOF' | echo '{{ ansible_become_pass }}' | sudo -S tee /etc/docker/daemon.json > /dev/null
+        {
+          "log-driver": "json-file",
+          "log-opts": {
+            "max-size": "10m",
+            "max-file": "3"
+          },
+          "storage-driver": "overlay2"
+        }
+        EOF
+      notify: restart_docker
+      
+    # Pull Common Images (optional)
+    - name: Pull common Docker images
+      command: docker pull {{ item }}
+      loop: "{{ common_images }}"
+      when: pull_common_images | default(false)
+      ignore_errors: yes
+      
+    # Verification
+    - name: Test Docker installation
+      command: docker --version
+      register: docker_version
+      
+    - name: Test Docker Compose
+      command: docker compose version
+      register: docker_compose_version_output
+      ignore_errors: yes
+      
+    - name: Display Docker installation results
+      debug:
+        msg: |
+          Docker installation completed for {{ inventory_hostname }}:
+          - Docker Version: {{ docker_version.stdout }}
+          - Docker Compose: {{ docker_compose_version_output.stdout | default('Not available via plugin') }}
+          - OS: {{ ansible_os_family }}
+          - Status: {{ 'Success' if docker_version.rc == 0 else 'Failed' }}
+          
+  handlers:
+    - name: restart_docker
+      shell: "echo '{{ ansible_become_pass }}' | sudo -S systemctl restart docker"
+      when: ansible_os_family == "Debian"

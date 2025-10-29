@@ -1,0 +1,61 @@
+# Prometheus configuration for Southwall homelab
+global:
+  scrape_interval: 15s
+  evaluation_interval: 15s
+
+rule_files:
+  # Add any rule files here
+  # - "rules/*.yml"
+
+scrape_configs:
+  # Prometheus itself
+  - job_name: "prometheus"
+    static_configs:
+      - targets: ["localhost:9090"]
+
+  # Ubuntu servers - Node exporters
+  - job_name: "ubuntu-nodes"
+    static_configs:
+      - targets: ["192.168.1.178:9100"]
+        labels:
+          environment: "homelab"
+          server_type: "ubuntu"
+          hostname: "gold"
+      - targets: ["192.168.1.38:9100"]
+        labels:
+          environment: "homelab"
+          server_type: "ubuntu"
+          hostname: "iron"
+      - targets: ["192.168.1.30:9100"]
+        labels:
+          environment: "homelab"
+          server_type: "ubuntu"
+          hostname: "brass"
+      - targets: ["192.168.1.131:9100"]
+        labels:
+          environment: "homelab"
+          server_type: "ubuntu"
+          hostname: "stinger"
+    scrape_interval: 15s
+    metrics_path: /metrics
+
+  # macOS servers - Node exporters
+  - job_name: "macos-nodes"
+    static_configs:
+      - targets: ["192.168.1.182:9100"]
+        labels:
+          environment: "homelab"
+          server_type: "macos"
+          hostname: "kopis"
+      - targets: ["192.168.1.136:9100"]
+        labels:
+          environment: "homelab"
+          server_type: "macos"
+          hostname: "gladius"
+      - targets: ["192.168.1.226:9100"]
+        labels:
+          environment: "homelab"
+          server_type: "macos"
+          hostname: "mace"
+    scrape_interval: 15s
+    metrics_path: /metrics

@@ -1,0 +1,130 @@
+# SSH Key Registry for Southwall Servers
+# This file tracks which SSH keys are deployed to which servers
+
+metadata:
+  created: "2025-06-08T15:14:00Z"
+  updated: "2025-06-08T15:14:00Z"
+  description: "SSH key deployment tracking for Southwall homelab"
+
+# Available SSH keys on control node
+available_keys:
+  # Example entries based on your existing keys
+  id_ed25519:
+    path: "~/.ssh/id_ed25519_southwall"
+    type: "ed25519"
+    fingerprint: "SHA256:f5+IhIRTe2j86NbuBVRDOjfTZys+4puTK38LKdXrNUM"
+    comment: "Main Southwall Ed25519 key"
+
+  id_rsa:
+    path: "~/.ssh/id_rsa"
+    type: "rsa"
+    fingerprint: "SHA256:TBD" # TODO: Add actual fingerprint
+    comment: "Main RSA key"
+
+  # Add other keys as needed
+
+# Server configurations
+servers:
+  #Template for Ubuntu servers
+  ubuntu-server-1:
+    hostname: "gold"
+    ip: "192.168.1.178"
+    os: "ubuntu"
+    version: "22.04.5 LTS"
+    ssh_port: 22
+    default_user: "sixo"
+    deployed_keys:
+      - key_name: "id_ed25519"
+        deployed_by: "control-node"
+        deployed_at: "2025-06-08T15:30:00Z"
+        status: "active"
+    access_status: "configured"
+    last_tested: "2025-06-08T15:35:00Z"
+
+  ubuntu-server-2:
+    hostname: "iron"
+    ip: "192.168.1.229"
+    os: "ubuntu"
+    version: "22.04.5 LTS"
+    ssh_port: 22
+    default_user: "sixo"
+    deployed_keys:
+      - key_name: "id_rsa"
+        deployed_by: "default"
+        deployed_at: "2025-06-08T15:30:00Z"
+        status: "active"
+    access_status: "configured"
+    last_tested: "2025-06-08T15:35:00Z"
+
+  ubuntu-server-3:
+    hostname: "brass"
+    ip: "192.168.1.30"
+    os: "ubuntu"
+    version: "22.04.5 LTS"
+    ssh_port: 22
+    default_user: "sixo"
+    deployed_keys:
+      - key_name: "id_rsa"
+        deployed_by: "default"
+        deployed_at: "2025-06-08T15:30:00Z"
+        status: "active"
+    access_status: "configured"
+    last_tested: "2025-06-08T15:35:00Z"
+
+  ubuntu-server-4:
+    hostname: "stinger"
+    ip: "192.168.1.131"
+    os: "ubuntu"
+    version: "24.04.2 LTS"
+    ssh_port: 22
+    default_user: "sixo"
+    deployed_keys:
+      - key_name: "id_rsa"
+        deployed_by: "default"
+        deployed_at: "2025-06-08T15:30:00Z"
+        status: "active"
+    access_status: "configured"
+    last_tested: "2025-06-08T15:35:00Z"
+
+  # Template for macOS servers
+  macos-server-1:
+    hostname: "kopis"
+    ip: "192.168.1.182"
+    os: "macos"
+    version: "Sequoia"
+    ssh_port: 22
+    default_user: "mdcb"
+    deployed_keys:
+      - key_name: "id_ed25519"
+        deployed_by: "control-node"
+        deployed_at: "2025-06-08T15:30:00Z"
+        status: "active"
+    access_status: "configured"
+    last_tested: "2025-06-08T15:35:00Z"
+
+  # Template for macOS servers
+  macos-server-2:
+    hostname: "gladius"
+    ip: "192.168.1.136"
+    os: "macos"
+    version: "Sequoia"
+    ssh_port: 22
+    default_user: "mdcb"
+    deployed_keys:
+      - key_name: "id_rsa"
+        deployed_by: "control-node"
+        deployed_at: "2025-06-08T15:30:00Z"
+        status: "active"
+    access_status: "configured"
+    last_tested: "2025-06-08T15:35:00Z"
+
+# Key deployment history
+deployment_log:
+  # This section will be populated automatically
+  # Example entry:
+  # - timestamp: '2025-06-08T15:30:00Z'
+  #   action: 'deploy'
+  #   key_name: 'id_ed25519'
+  #   target_server: 'ubuntu-server-1'
+  #   status: 'success'
+  #   notes: 'Initial deployment'

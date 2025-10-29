@@ -1,0 +1,93 @@
+---
+# Southwall Homelab - System Information Collection
+# Collects hardware and system information from all servers
+
+- name: Collect system information
+  hosts: all
+  gather_facts: yes
+  
+  tasks:
+    - name: Create facts directory
+      file:
+        path: "/tmp/southwall_facts"
+        state: directory
+        mode: '0755'
+      delegate_to: localhost
+      run_once: true
+      
+    - name: Ubuntu - Collect hardware information
+      when: ansible_os_family == "Debian"
+      block:
+        - name: Get CPU information
+          command: lscpu
+          register: cpu_info
+          
+        - name: Get memory information
+          command: free -h
+          register: memory_info
+          
+        - name: Get disk information
+          command: lsblk -f
+          register: disk_info
+          
+        - name: Get network interfaces
+          command: ip addr show
+          register: network_info
+          
+    - name: macOS - Collect hardware information
+      when: ansible_os_family == "Darwin"
+      block:
+        - name: Get system profiler hardware info
+          command: system_profiler SPHardwareDataType
+          register: hardware_info
+          
+        - name: Get disk information
+          command: diskutil list
+          register: disk_info
+          
+        - name: Get network interfaces
+          command: ifconfig
+          register: network_info
+          
+    - name: Save collected information to local file
+      copy:
+        content: |
+          # System Information for {{ inventory_hostname }}
+          Generated: {{ ansible_date_time.iso8601 }}
+          
+          ## Basic Facts
+          Hostname: {{ ansible_hostname }}
+          FQDN: {{ ansible_fqdn }}
+          OS Family: {{ ansible_os_family }}
+          Distribution: {{ ansible_distribution | default('N/A') }}
+          Version: {{ ansible_distribution_version | default('N/A') }}
+          Architecture: {{ ansible_architecture }}
+          
+          ## CPU Information
+          {% if ansible_os_family == "Debian" %}
+          {{ cpu_info.stdout }}
+          {% else %}
+          Processor: {{ ansible_processor[1] | default('N/A') }}
+          CPU Count: {{ ansible_processor_vcpus }}
+          {% endif %}
+          
+          ## Memory Information
+          {% if ansible_os_family == "Debian" %}
+          {{ memory_info.stdout }}
+          {% else %}
+          Total Memory: {{ ansible_memtotal_mb }}MB
+          {% endif %}
+          
+          ## Network Information
+          Default IPv4: {{ ansible_default_ipv4.address | default('N/A') }}
+          All Interfaces:
+          {% for interface in ansible_interfaces %}
+          - {{ interface }}: {{ hostvars[inventory_hostname]['ansible_' + interface].get('ipv4', {}).get('address', 'No IP') }}
+          {% endfor %}
+          
+          ## Disk Information
+          {{ disk_info.stdout }}
+          
+        dest: "/tmp/southwall_facts/{{ inventory_hostname }}_system_info.txt"
+      delegate_to: localhost
+

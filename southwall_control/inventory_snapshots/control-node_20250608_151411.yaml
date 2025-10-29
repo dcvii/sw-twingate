@@ -1,0 +1,696 @@
+hardware_info:
+  architecture: arm64
+  diskutil_raw: "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<!DOCTYPE plist PUBLIC\
+    \ \"-//Apple//DTD PLIST 1.0//EN\" \"http://www.apple.com/DTDs/PropertyList-1.0.dtd\"\
+    >\n<plist version=\"1.0\">\n<dict>\n\t<key>AllDisks</key>\n\t<array>\n\t\t<string>disk0</string>\n\
+    \t\t<string>disk0s1</string>\n\t\t<string>disk0s2</string>\n\t\t<string>disk0s3</string>\n\
+    \t\t<string>disk1</string>\n\t\t<string>disk1s1</string>\n\t\t<string>disk1s2</string>\n\
+    \t\t<string>disk1s3</string>\n\t\t<string>disk1s4</string>\n\t\t<string>disk2</string>\n\
+    \t\t<string>disk2s1</string>\n\t\t<string>disk2s2</string>\n\t\t<string>disk3</string>\n\
+    \t\t<string>disk3s1</string>\n\t\t<string>disk3s1s1</string>\n\t\t<string>disk3s2</string>\n\
+    \t\t<string>disk3s3</string>\n\t\t<string>disk3s4</string>\n\t\t<string>disk3s5</string>\n\
+    \t\t<string>disk3s6</string>\n\t\t<string>disk5</string>\n\t\t<string>disk5s1</string>\n\
+    \t\t<string>disk6</string>\n\t\t<string>disk6s1</string>\n\t\t<string>disk6s2</string>\n\
+    \t\t<string>disk7</string>\n\t\t<string>disk7s1</string>\n\t\t<string>disk8</string>\n\
+    \t\t<string>disk8s1</string>\n\t\t<string>disk8s2</string>\n\t\t<string>disk9</string>\n\
+    \t\t<string>disk9s1</string>\n\t\t<string>disk9s2</string>\n\t\t<string>disk10</string>\n\
+    \t\t<string>disk10s1</string>\n\t\t<string>disk10s2</string>\n\t\t<string>disk11</string>\n\
+    \t\t<string>disk11s2</string>\n\t\t<string>disk11s3</string>\n\t\t<string>disk11s4</string>\n\
+    \t\t<string>disk11s5</string>\n\t\t<string>disk12</string>\n\t\t<string>disk12s1</string>\n\
+    \t\t<string>disk13</string>\n\t\t<string>disk13s1</string>\n\t\t<string>disk13s2</string>\n\
+    \t\t<string>disk14</string>\n\t\t<string>disk14s1</string>\n\t\t<string>disk15</string>\n\
+    \t\t<string>disk15s1</string>\n\t\t<string>disk15s2</string>\n\t\t<string>disk16</string>\n\
+    \t\t<string>disk16s1</string>\n\t\t<string>disk16s2</string>\n\t\t<string>disk17</string>\n\
+    \t\t<string>disk17s2</string>\n\t\t<string>disk18</string>\n\t\t<string>disk18s1</string>\n\
+    \t</array>\n\t<key>AllDisksAndPartitions</key>\n\t<array>\n\t\t<dict>\n\t\t\t\
+    <key>Content</key>\n\t\t\t<string>GUID_partition_scheme</string>\n\t\t\t<key>DeviceIdentifier</key>\n\
+    \t\t\t<string>disk0</string>\n\t\t\t<key>OSInternal</key>\n\t\t\t<false/>\n\t\t\
+    \t<key>Partitions</key>\n\t\t\t<array>\n\t\t\t\t<dict>\n\t\t\t\t\t<key>Content</key>\n\
+    \t\t\t\t\t<string>Apple_APFS_ISC</string>\n\t\t\t\t\t<key>DeviceIdentifier</key>\n\
+    \t\t\t\t\t<string>disk0s1</string>\n\t\t\t\t\t<key>DiskUUID</key>\n\t\t\t\t\t\
+    <string>B7C0C84F-1CF1-4D8C-B919-781BDACB2F5E</string>\n\t\t\t\t\t<key>Size</key>\n\
+    \t\t\t\t\t<integer>524288000</integer>\n\t\t\t\t</dict>\n\t\t\t\t<dict>\n\t\t\t\
+    \t\t<key>Content</key>\n\t\t\t\t\t<string>Apple_APFS</string>\n\t\t\t\t\t<key>DeviceIdentifier</key>\n\
+    \t\t\t\t\t<string>disk0s2</string>\n\t\t\t\t\t<key>DiskUUID</key>\n\t\t\t\t\t\
+    <string>92FE56D4-0611-43F2-A5CA-5896679CE674</string>\n\t\t\t\t\t<key>Size</key>\n\
+    \t\t\t\t\t<integer>3996329328640</integer>\n\t\t\t\t</dict>\n\t\t\t\t<dict>\n\t\
+    \t\t\t\t<key>Content</key>\n\t\t\t\t\t<string>Apple_APFS_Recovery</string>\n\t\
+    \t\t\t\t<key>DeviceIdentifier</key>\n\t\t\t\t\t<string>disk0s3</string>\n\t\t\t\
+    \t\t<key>DiskUUID</key>\n\t\t\t\t\t<string>2AD9E47B-E5EB-45D3-A3F9-AC9A06C8347A</string>\n\
+    \t\t\t\t\t<key>Size</key>\n\t\t\t\t\t<integer>5368664064</integer>\n\t\t\t\t</dict>\n\
+    \t\t\t</array>\n\t\t\t<key>Size</key>\n\t\t\t<integer>4002222325760</integer>\n\
+    \t\t</dict>\n\t\t<dict>\n\t\t\t<key>APFSPhysicalStores</key>\n\t\t\t<array>\n\t\
+    \t\t\t<dict>\n\t\t\t\t\t<key>DeviceIdentifier</key>\n\t\t\t\t\t<string>disk0s1</string>\n\
+    \t\t\t\t</dict>\n\t\t\t</array>\n\t\t\t<key>APFSVolumes</key>\n\t\t\t<array>\n\
+    \t\t\t\t<dict>\n\t\t\t\t\t<key>CapacityInUse</key>\n\t\t\t\t\t<integer>5689344</integer>\n\
+    \t\t\t\t\t<key>DeviceIdentifier</key>\n\t\t\t\t\t<string>disk1s1</string>\n\t\t\
+    \t\t\t<key>DiskUUID</key>\n\t\t\t\t\t<string>B23DB61D-C7E0-4801-AE86-8FBF3DA40A2D</string>\n\
+    \t\t\t\t\t<key>MountPoint</key>\n\t\t\t\t\t<string>/System/Volumes/iSCPreboot</string>\n\
+    \t\t\t\t\t<key>MountedSnapshots</key>\n\t\t\t\t\t<array/>\n\t\t\t\t\t<key>OSInternal</key>\n\
+    \t\t\t\t\t<true/>\n\t\t\t\t\t<key>Size</key>\n\t\t\t\t\t<integer>524288000</integer>\n\
+    \t\t\t\t\t<key>VolumeName</key>\n\t\t\t\t\t<string>iSCPreboot</string>\n\t\t\t\
+    \t\t<key>VolumeUUID</key>\n\t\t\t\t\t<string>B23DB61D-C7E0-4801-AE86-8FBF3DA40A2D</string>\n\
+    \t\t\t\t</dict>\n\t\t\t\t<dict>\n\t\t\t\t\t<key>CapacityInUse</key>\n\t\t\t\t\t\
+    <integer>6311936</integer>\n\t\t\t\t\t<key>DeviceIdentifier</key>\n\t\t\t\t\t\
+    <string>disk1s2</string>\n\t\t\t\t\t<key>DiskUUID</key>\n\t\t\t\t\t<string>3DB9D470-BC3C-46AA-BC12-9BA8B278B915</string>\n\
+    \t\t\t\t\t<key>MountPoint</key>\n\t\t\t\t\t<string>/System/Volumes/xarts</string>\n\
+    \t\t\t\t\t<key>MountedSnapshots</key>\n\t\t\t\t\t<array/>\n\t\t\t\t\t<key>OSInternal</key>\n\
+    \t\t\t\t\t<true/>\n\t\t\t\t\t<key>Size</key>\n\t\t\t\t\t<integer>524288000</integer>\n\
+    \t\t\t\t\t<key>VolumeName</key>\n\t\t\t\t\t<string>xART</string>\n\t\t\t\t\t<key>VolumeUUID</key>\n\
+    \t\t\t\t\t<string>3DB9D470-BC3C-46AA-BC12-9BA8B278B915</string>\n\t\t\t\t</dict>\n\
+    \t\t\t\t<dict>\n\t\t\t\t\t<key>CapacityInUse</key>\n\t\t\t\t\t<integer>729088</integer>\n\
+    \t\t\t\t\t<key>DeviceIdentifier</key>\n\t\t\t\t\t<string>disk1s3</string>\n\t\t\
+    \t\t\t<key>DiskUUID</key>\n\t\t\t\t\t<string>097E1FCA-2349-4972-9B66-3F6BE8A1A139</string>\n\
+    \t\t\t\t\t<key>MountPoint</key>\n\t\t\t\t\t<string>/System/Volumes/Hardware</string>\n\
+    \t\t\t\t\t<key>MountedSnapshots</key>\n\t\t\t\t\t<array/>\n\t\t\t\t\t<key>OSInternal</key>\n\
+    \t\t\t\t\t<true/>\n\t\t\t\t\t<key>Size</key>\n\t\t\t\t\t<integer>524288000</integer>\n\
+    \t\t\t\t\t<key>VolumeName</key>\n\t\t\t\t\t<string>Hardware</string>\n\t\t\t\t\
+    \t<key>VolumeUUID</key>\n\t\t\t\t\t<string>097E1FCA-2349-4972-9B66-3F6BE8A1A139</string>\n\
+    \t\t\t\t</dict>\n\t\t\t\t<dict>\n\t\t\t\t\t<key>CapacityInUse</key>\n\t\t\t\t\t\
+    <integer>20480</integer>\n\t\t\t\t\t<key>DeviceIdentifier</key>\n\t\t\t\t\t<string>disk1s4</string>\n\
+    \t\t\t\t\t<key>DiskUUID</key>\n\t\t\t\t\t<string>B40D18DB-59E7-4086-BA7F-1151C576FB11</string>\n\
+    \t\t\t\t\t<key>MountedSnapshots</key>\n\t\t\t\t\t<array/>\n\t\t\t\t\t<key>OSInternal</key>\n\
+    \t\t\t\t\t<true/>\n\t\t\t\t\t<key>Size</key>\n\t\t\t\t\t<integer>524288000</integer>\n\
+    \t\t\t\t\t<key>VolumeName</key>\n\t\t\t\t\t<string>Recovery</string>\n\t\t\t\t\
+    \t<key>VolumeUUID</key>\n\t\t\t\t\t<string>B40D18DB-59E7-4086-BA7F-1151C576FB11</string>\n\
+    \t\t\t\t</dict>\n\t\t\t</array>\n\t\t\t<key>Content</key>\n\t\t\t<string>Apple_APFS_Container</string>\n\
+    \t\t\t<key>DeviceIdentifier</key>\n\t\t\t<string>disk1</string>\n\t\t\t<key>OSInternal</key>\n\
+    \t\t\t<true/>\n\t\t\t<key>Partitions</key>\n\t\t\t<array/>\n\t\t\t<key>Size</key>\n\
+    \t\t\t<integer>524288000</integer>\n\t\t</dict>\n\t\t<dict>\n\t\t\t<key>APFSPhysicalStores</key>\n\
+    \t\t\t<array>\n\t\t\t\t<dict>\n\t\t\t\t\t<key>DeviceIdentifier</key>\n\t\t\t\t\
+    \t<string>disk0s3</string>\n\t\t\t\t</dict>\n\t\t\t</array>\n\t\t\t<key>APFSVolumes</key>\n\
+    \t\t\t<array>\n\t\t\t\t<dict>\n\t\t\t\t\t<key>CapacityInUse</key>\n\t\t\t\t\t\
+    <integer>1024790528</integer>\n\t\t\t\t\t<key>DeviceIdentifier</key>\n\t\t\t\t\
+    \t<string>disk2s1</string>\n\t\t\t\t\t<key>DiskUUID</key>\n\t\t\t\t\t<string>074A0CF0-67CA-44E1-BA31-EEFEF5C4E611</string>\n\
+    \t\t\t\t\t<key>MountedSnapshots</key>\n\t\t\t\t\t<array/>\n\t\t\t\t\t<key>OSInternal</key>\n\
+    \t\t\t\t\t<true/>\n\t\t\t\t\t<key>Size</key>\n\t\t\t\t\t<integer>5368664064</integer>\n\
+    \t\t\t\t\t<key>VolumeName</key>\n\t\t\t\t\t<string>Recovery</string>\n\t\t\t\t\
+    \t<key>VolumeUUID</key>\n\t\t\t\t\t<string>074A0CF0-67CA-44E1-BA31-EEFEF5C4E611</string>\n\
+    \t\t\t\t</dict>\n\t\t\t\t<dict>\n\t\t\t\t\t<key>CapacityInUse</key>\n\t\t\t\t\t\
+    <integer>2822144</integer>\n\t\t\t\t\t<key>DeviceIdentifier</key>\n\t\t\t\t\t\
+    <string>disk2s2</string>\n\t\t\t\t\t<key>DiskUUID</key>\n\t\t\t\t\t<string>C9E17E08-E103-4CA9-AAB9-41387F837ACB</string>\n\
+    \t\t\t\t\t<key>MountedSnapshots</key>\n\t\t\t\t\t<array/>\n\t\t\t\t\t<key>OSInternal</key>\n\
+    \t\t\t\t\t<true/>\n\t\t\t\t\t<key>Size</key>\n\t\t\t\t\t<integer>5368664064</integer>\n\
+    \t\t\t\t\t<key>VolumeName</key>\n\t\t\t\t\t<string>Update</string>\n\t\t\t\t\t\
+    <key>VolumeUUID</key>\n\t\t\t\t\t<string>C9E17E08-E103-4CA9-AAB9-41387F837ACB</string>\n\
+    \t\t\t\t</dict>\n\t\t\t</array>\n\t\t\t<key>Content</key>\n\t\t\t<string>Apple_APFS_Container</string>\n\
+    \t\t\t<key>DeviceIdentifier</key>\n\t\t\t<string>disk2</string>\n\t\t\t<key>OSInternal</key>\n\
+    \t\t\t<true/>\n\t\t\t<key>Partitions</key>\n\t\t\t<array/>\n\t\t\t<key>Size</key>\n\
+    \t\t\t<integer>5368664064</integer>\n\t\t</dict>\n\t\t<dict>\n\t\t\t<key>APFSPhysicalStores</key>\n\
+    \t\t\t<array>\n\t\t\t\t<dict>\n\t\t\t\t\t<key>DeviceIdentifier</key>\n\t\t\t\t\
+    \t<string>disk0s2</string>\n\t\t\t\t</dict>\n\t\t\t</array>\n\t\t\t<key>APFSVolumes</key>\n\
+    \t\t\t<array>\n\t\t\t\t<dict>\n\t\t\t\t\t<key>CapacityInUse</key>\n\t\t\t\t\t\
+    <integer>11250950144</integer>\n\t\t\t\t\t<key>DeviceIdentifier</key>\n\t\t\t\t\
+    \t<string>disk3s1</string>\n\t\t\t\t\t<key>DiskUUID</key>\n\t\t\t\t\t<string>0FAF9FE4-2195-4DC3-8FED-71F784A7227E</string>\n\
+    \t\t\t\t\t<key>MountedSnapshots</key>\n\t\t\t\t\t<array>\n\t\t\t\t\t\t<dict>\n\
+    \t\t\t\t\t\t\t<key>Sealed</key>\n\t\t\t\t\t\t\t<string>Yes</string>\n\t\t\t\t\t\
+    \t\t<key>SnapshotBSD</key>\n\t\t\t\t\t\t\t<string>disk3s1s1</string>\n\t\t\t\t\
+    \t\t\t<key>SnapshotMountPoint</key>\n\t\t\t\t\t\t\t<string>/</string>\n\t\t\t\t\
+    \t\t\t<key>SnapshotName</key>\n\t\t\t\t\t\t\t<string>com.apple.os.update-29730BCC891929D4C9C8562A35027BC1BB18E586487887FB5F857795CA891A29</string>\n\
+    \t\t\t\t\t\t\t<key>SnapshotUUID</key>\n\t\t\t\t\t\t\t<string>C0CFD349-1DD2-409A-B765-C33BE56B43D8</string>\n\
+    \t\t\t\t\t\t</dict>\n\t\t\t\t\t</array>\n\t\t\t\t\t<key>OSInternal</key>\n\t\t\
+    \t\t\t<false/>\n\t\t\t\t\t<key>Size</key>\n\t\t\t\t\t<integer>3996329328640</integer>\n\
+    \t\t\t\t\t<key>VolumeName</key>\n\t\t\t\t\t<string>Macintosh HD</string>\n\t\t\
+    \t\t\t<key>VolumeUUID</key>\n\t\t\t\t\t<string>0FAF9FE4-2195-4DC3-8FED-71F784A7227E</string>\n\
+    \t\t\t\t</dict>\n\t\t\t\t<dict>\n\t\t\t\t\t<key>CapacityInUse</key>\n\t\t\t\t\t\
+    <integer>11250950144</integer>\n\t\t\t\t\t<key>DeviceIdentifier</key>\n\t\t\t\t\
+    \t<string>disk3s1s1</string>\n\t\t\t\t\t<key>DiskUUID</key>\n\t\t\t\t\t<string>C0CFD349-1DD2-409A-B765-C33BE56B43D8</string>\n\
+    \t\t\t\t\t<key>MountPoint</key>\n\t\t\t\t\t<string>/</string>\n\t\t\t\t\t<key>OSInternal</key>\n\
+    \t\t\t\t\t<false/>\n\t\t\t\t\t<key>Size</key>\n\t\t\t\t\t<integer>3996329328640</integer>\n\
+    \t\t\t\t\t<key>VolumeName</key>\n\t\t\t\t\t<string>Macintosh HD</string>\n\t\t\
+    \t\t\t<key>VolumeUUID</key>\n\t\t\t\t\t<string>C0CFD349-1DD2-409A-B765-C33BE56B43D8</string>\n\
+    \t\t\t\t</dict>\n\t\t\t\t<dict>\n\t\t\t\t\t<key>CapacityInUse</key>\n\t\t\t\t\t\
+    <integer>7102873600</integer>\n\t\t\t\t\t<key>DeviceIdentifier</key>\n\t\t\t\t\
+    \t<string>disk3s2</string>\n\t\t\t\t\t<key>DiskUUID</key>\n\t\t\t\t\t<string>3ED3DAF7-9B62-4387-947A-3FBD2D07DE10</string>\n\
+    \t\t\t\t\t<key>MountPoint</key>\n\t\t\t\t\t<string>/System/Volumes/Preboot</string>\n\
+    \t\t\t\t\t<key>MountedSnapshots</key>\n\t\t\t\t\t<array/>\n\t\t\t\t\t<key>OSInternal</key>\n\
+    \t\t\t\t\t<false/>\n\t\t\t\t\t<key>Size</key>\n\t\t\t\t\t<integer>3996329328640</integer>\n\
+    \t\t\t\t\t<key>VolumeName</key>\n\t\t\t\t\t<string>Preboot</string>\n\t\t\t\t\t\
+    <key>VolumeUUID</key>\n\t\t\t\t\t<string>3ED3DAF7-9B62-4387-947A-3FBD2D07DE10</string>\n\
+    \t\t\t\t</dict>\n\t\t\t\t<dict>\n\t\t\t\t\t<key>CapacityInUse</key>\n\t\t\t\t\t\
+    <integer>1031843840</integer>\n\t\t\t\t\t<key>DeviceIdentifier</key>\n\t\t\t\t\
+    \t<string>disk3s3</string>\n\t\t\t\t\t<key>DiskUUID</key>\n\t\t\t\t\t<string>E654527C-0DBE-42AC-A9EF-B4C768D8D871</string>\n\
+    \t\t\t\t\t<key>MountedSnapshots</key>\n\t\t\t\t\t<array/>\n\t\t\t\t\t<key>OSInternal</key>\n\
+    \t\t\t\t\t<false/>\n\t\t\t\t\t<key>Size</key>\n\t\t\t\t\t<integer>3996329328640</integer>\n\
+    \t\t\t\t\t<key>VolumeName</key>\n\t\t\t\t\t<string>Recovery</string>\n\t\t\t\t\
+    \t<key>VolumeUUID</key>\n\t\t\t\t\t<string>E654527C-0DBE-42AC-A9EF-B4C768D8D871</string>\n\
+    \t\t\t\t</dict>\n\t\t\t\t<dict>\n\t\t\t\t\t<key>CapacityInUse</key>\n\t\t\t\t\t\
+    <integer>2359296</integer>\n\t\t\t\t\t<key>DeviceIdentifier</key>\n\t\t\t\t\t\
+    <string>disk3s4</string>\n\t\t\t\t\t<key>DiskUUID</key>\n\t\t\t\t\t<string>F7F2CA54-8BE9-4358-ACB4-C427D28FA373</string>\n\
+    \t\t\t\t\t<key>MountPoint</key>\n\t\t\t\t\t<string>/System/Volumes/Update</string>\n\
+    \t\t\t\t\t<key>MountedSnapshots</key>\n\t\t\t\t\t<array/>\n\t\t\t\t\t<key>OSInternal</key>\n\
+    \t\t\t\t\t<true/>\n\t\t\t\t\t<key>Size</key>\n\t\t\t\t\t<integer>3996329328640</integer>\n\
+    \t\t\t\t\t<key>VolumeName</key>\n\t\t\t\t\t<string>Update</string>\n\t\t\t\t\t\
+    <key>VolumeUUID</key>\n\t\t\t\t\t<string>F7F2CA54-8BE9-4358-ACB4-C427D28FA373</string>\n\
+    \t\t\t\t</dict>\n\t\t\t\t<dict>\n\t\t\t\t\t<key>CapacityInUse</key>\n\t\t\t\t\t\
+    <integer>1111992045568</integer>\n\t\t\t\t\t<key>DeviceIdentifier</key>\n\t\t\t\
+    \t\t<string>disk3s5</string>\n\t\t\t\t\t<key>DiskUUID</key>\n\t\t\t\t\t<string>02C90976-45DB-4171-9FFA-433B003C7F50</string>\n\
+    \t\t\t\t\t<key>MountPoint</key>\n\t\t\t\t\t<string>/System/Volumes/Data</string>\n\
+    \t\t\t\t\t<key>MountedSnapshots</key>\n\t\t\t\t\t<array/>\n\t\t\t\t\t<key>OSInternal</key>\n\
+    \t\t\t\t\t<false/>\n\t\t\t\t\t<key>Size</key>\n\t\t\t\t\t<integer>3996329328640</integer>\n\
+    \t\t\t\t\t<key>VolumeName</key>\n\t\t\t\t\t<string>Data</string>\n\t\t\t\t\t<key>VolumeUUID</key>\n\
+    \t\t\t\t\t<string>02C90976-45DB-4171-9FFA-433B003C7F50</string>\n\t\t\t\t</dict>\n\
+    \t\t\t\t<dict>\n\t\t\t\t\t<key>CapacityInUse</key>\n\t\t\t\t\t<integer>1073762304</integer>\n\
+    \t\t\t\t\t<key>DeviceIdentifier</key>\n\t\t\t\t\t<string>disk3s6</string>\n\t\t\
+    \t\t\t<key>DiskUUID</key>\n\t\t\t\t\t<string>F24B35D7-B588-422C-835E-77715222D34E</string>\n\
+    \t\t\t\t\t<key>MountPoint</key>\n\t\t\t\t\t<string>/System/Volumes/VM</string>\n\
+    \t\t\t\t\t<key>MountedSnapshots</key>\n\t\t\t\t\t<array/>\n\t\t\t\t\t<key>OSInternal</key>\n\
+    \t\t\t\t\t<false/>\n\t\t\t\t\t<key>Size</key>\n\t\t\t\t\t<integer>3996329328640</integer>\n\
+    \t\t\t\t\t<key>VolumeName</key>\n\t\t\t\t\t<string>VM</string>\n\t\t\t\t\t<key>VolumeUUID</key>\n\
+    \t\t\t\t\t<string>F24B35D7-B588-422C-835E-77715222D34E</string>\n\t\t\t\t</dict>\n\
+    \t\t\t</array>\n\t\t\t<key>Content</key>\n\t\t\t<string>Apple_APFS_Container</string>\n\
+    \t\t\t<key>DeviceIdentifier</key>\n\t\t\t<string>disk3</string>\n\t\t\t<key>OSInternal</key>\n\
+    \t\t\t<false/>\n\t\t\t<key>Partitions</key>\n\t\t\t<array/>\n\t\t\t<key>Size</key>\n\
+    \t\t\t<integer>3996329328640</integer>\n\t\t</dict>\n\t\t<dict>\n\t\t\t<key>Content</key>\n\
+    \t\t\t<string>GUID_partition_scheme</string>\n\t\t\t<key>DeviceIdentifier</key>\n\
+    \t\t\t<string>disk5</string>\n\t\t\t<key>OSInternal</key>\n\t\t\t<false/>\n\t\t\
+    \t<key>Partitions</key>\n\t\t\t<array>\n\t\t\t\t<dict>\n\t\t\t\t\t<key>Content</key>\n\
+    \t\t\t\t\t<string>Apple_APFS</string>\n\t\t\t\t\t<key>DeviceIdentifier</key>\n\
+    \t\t\t\t\t<string>disk5s1</string>\n\t\t\t\t\t<key>DiskUUID</key>\n\t\t\t\t\t\
+    <string>DE65A8AE-038A-40FA-9642-F5A068B6ACF8</string>\n\t\t\t\t\t<key>Size</key>\n\
+    \t\t\t\t\t<integer>255979520</integer>\n\t\t\t\t</dict>\n\t\t\t</array>\n\t\t\t\
+    <key>Size</key>\n\t\t\t<integer>256020480</integer>\n\t\t</dict>\n\t\t<dict>\n\
+    \t\t\t<key>Content</key>\n\t\t\t<string>GUID_partition_scheme</string>\n\t\t\t\
+    <key>DeviceIdentifier</key>\n\t\t\t<string>disk6</string>\n\t\t\t<key>OSInternal</key>\n\
+    \t\t\t<false/>\n\t\t\t<key>Partitions</key>\n\t\t\t<array>\n\t\t\t\t<dict>\n\t\
+    \t\t\t\t<key>Content</key>\n\t\t\t\t\t<string>EFI</string>\n\t\t\t\t\t<key>DeviceIdentifier</key>\n\
+    \t\t\t\t\t<string>disk6s1</string>\n\t\t\t\t\t<key>DiskUUID</key>\n\t\t\t\t\t\
+    <string>0BD3FAA9-701D-4FEC-A126-AA82DFF3440C</string>\n\t\t\t\t\t<key>Size</key>\n\
+    \t\t\t\t\t<integer>209715200</integer>\n\t\t\t\t\t<key>VolumeName</key>\n\t\t\t\
+    \t\t<string>EFI</string>\n\t\t\t\t\t<key>VolumeUUID</key>\n\t\t\t\t\t<string>0E239BC6-F960-3107-89CF-1C97F78BB46B</string>\n\
+    \t\t\t\t</dict>\n\t\t\t\t<dict>\n\t\t\t\t\t<key>Content</key>\n\t\t\t\t\t<string>Apple_APFS</string>\n\
+    \t\t\t\t\t<key>DeviceIdentifier</key>\n\t\t\t\t\t<string>disk6s2</string>\n\t\t\
+    \t\t\t<key>DiskUUID</key>\n\t\t\t\t\t<string>169A584F-6C52-49E6-8C42-E5F167429939</string>\n\
+    \t\t\t\t\t<key>Size</key>\n\t\t\t\t\t<integer>8001319559168</integer>\n\t\t\t\t\
+    </dict>\n\t\t\t</array>\n\t\t\t<key>Size</key>\n\t\t\t<integer>8001529315328</integer>\n\
+    \t\t</dict>\n\t\t<dict>\n\t\t\t<key>APFSPhysicalStores</key>\n\t\t\t<array>\n\t\
+    \t\t\t<dict>\n\t\t\t\t\t<key>DeviceIdentifier</key>\n\t\t\t\t\t<string>disk6s2</string>\n\
+    \t\t\t\t</dict>\n\t\t\t</array>\n\t\t\t<key>APFSVolumes</key>\n\t\t\t<array>\n\
+    \t\t\t\t<dict>\n\t\t\t\t\t<key>CapacityInUse</key>\n\t\t\t\t\t<integer>4946434805760</integer>\n\
+    \t\t\t\t\t<key>DeviceIdentifier</key>\n\t\t\t\t\t<string>disk7s1</string>\n\t\t\
+    \t\t\t<key>DiskUUID</key>\n\t\t\t\t\t<string>7AABE039-A741-4C92-8544-7D79E313920C</string>\n\
+    \t\t\t\t\t<key>MountPoint</key>\n\t\t\t\t\t<string>/Volumes/Sequoia</string>\n\
+    \t\t\t\t\t<key>MountedSnapshots</key>\n\t\t\t\t\t<array/>\n\t\t\t\t\t<key>OSInternal</key>\n\
+    \t\t\t\t\t<false/>\n\t\t\t\t\t<key>Size</key>\n\t\t\t\t\t<integer>8001319559168</integer>\n\
+    \t\t\t\t\t<key>VolumeName</key>\n\t\t\t\t\t<string>Sequoia</string>\n\t\t\t\t\t\
+    <key>VolumeUUID</key>\n\t\t\t\t\t<string>7AABE039-A741-4C92-8544-7D79E313920C</string>\n\
+    \t\t\t\t</dict>\n\t\t\t</array>\n\t\t\t<key>Content</key>\n\t\t\t<string>Apple_APFS_Container</string>\n\
+    \t\t\t<key>DeviceIdentifier</key>\n\t\t\t<string>disk7</string>\n\t\t\t<key>OSInternal</key>\n\
+    \t\t\t<false/>\n\t\t\t<key>Partitions</key>\n\t\t\t<array/>\n\t\t\t<key>Size</key>\n\
+    \t\t\t<integer>8001319559168</integer>\n\t\t</dict>\n\t\t<dict>\n\t\t\t<key>Content</key>\n\
+    \t\t\t<string>GUID_partition_scheme</string>\n\t\t\t<key>DeviceIdentifier</key>\n\
+    \t\t\t<string>disk8</string>\n\t\t\t<key>OSInternal</key>\n\t\t\t<false/>\n\t\t\
+    \t<key>Partitions</key>\n\t\t\t<array>\n\t\t\t\t<dict>\n\t\t\t\t\t<key>Content</key>\n\
+    \t\t\t\t\t<string>EFI</string>\n\t\t\t\t\t<key>DeviceIdentifier</key>\n\t\t\t\t\
+    \t<string>disk8s1</string>\n\t\t\t\t\t<key>DiskUUID</key>\n\t\t\t\t\t<string>A4C6B7C4-0111-4D69-8181-6AD6E4EA3720</string>\n\
+    \t\t\t\t\t<key>Size</key>\n\t\t\t\t\t<integer>209715200</integer>\n\t\t\t\t\t\
+    <key>VolumeName</key>\n\t\t\t\t\t<string>EFI</string>\n\t\t\t\t\t<key>VolumeUUID</key>\n\
+    \t\t\t\t\t<string>0E6E03F7-94A5-34A3-820F-0403AF5FAC4A</string>\n\t\t\t\t</dict>\n\
+    \t\t\t\t<dict>\n\t\t\t\t\t<key>Content</key>\n\t\t\t\t\t<string>Apple_HFS</string>\n\
+    \t\t\t\t\t<key>DeviceIdentifier</key>\n\t\t\t\t\t<string>disk8s2</string>\n\t\t\
+    \t\t\t<key>DiskUUID</key>\n\t\t\t\t\t<string>49349B9C-0164-456C-B868-0FA6BE68CE92</string>\n\
+    \t\t\t\t\t<key>MountPoint</key>\n\t\t\t\t\t<string>/Volumes/CedarBox</string>\n\
+    \t\t\t\t\t<key>Size</key>\n\t\t\t\t\t<integer>3000214970368</integer>\n\t\t\t\t\
+    \t<key>VolumeName</key>\n\t\t\t\t\t<string>CedarBox</string>\n\t\t\t\t\t<key>VolumeUUID</key>\n\
+    \t\t\t\t\t<string>5ADAD698-026F-3970-9245-A05DDE814C78</string>\n\t\t\t\t</dict>\n\
+    \t\t\t</array>\n\t\t\t<key>Size</key>\n\t\t\t<integer>3000558944256</integer>\n\
+    \t\t</dict>\n\t\t<dict>\n\t\t\t<key>Content</key>\n\t\t\t<string>GUID_partition_scheme</string>\n\
+    \t\t\t<key>DeviceIdentifier</key>\n\t\t\t<string>disk9</string>\n\t\t\t<key>OSInternal</key>\n\
+    \t\t\t<false/>\n\t\t\t<key>Partitions</key>\n\t\t\t<array>\n\t\t\t\t<dict>\n\t\
+    \t\t\t\t<key>Content</key>\n\t\t\t\t\t<string>EFI</string>\n\t\t\t\t\t<key>DeviceIdentifier</key>\n\
+    \t\t\t\t\t<string>disk9s1</string>\n\t\t\t\t\t<key>DiskUUID</key>\n\t\t\t\t\t\
+    <string>E8C42A9D-8288-45AD-BF87-90AC610EE52D</string>\n\t\t\t\t\t<key>Size</key>\n\
+    \t\t\t\t\t<integer>209715200</integer>\n\t\t\t\t\t<key>VolumeName</key>\n\t\t\t\
+    \t\t<string>EFI</string>\n\t\t\t\t\t<key>VolumeUUID</key>\n\t\t\t\t\t<string>0E239BC6-F960-3107-89CF-1C97F78BB46B</string>\n\
+    \t\t\t\t</dict>\n\t\t\t\t<dict>\n\t\t\t\t\t<key>Content</key>\n\t\t\t\t\t<string>Apple_APFS</string>\n\
+    \t\t\t\t\t<key>DeviceIdentifier</key>\n\t\t\t\t\t<string>disk9s2</string>\n\t\t\
+    \t\t\t<key>DiskUUID</key>\n\t\t\t\t\t<string>EA5AB107-AB6B-413B-9401-931E6ADA4D03</string>\n\
+    \t\t\t\t\t<key>Size</key>\n\t\t\t\t\t<integer>4000442179584</integer>\n\t\t\t\t\
+    </dict>\n\t\t\t</array>\n\t\t\t<key>Size</key>\n\t\t\t<integer>4000786153472</integer>\n\
+    \t\t</dict>\n\t\t<dict>\n\t\t\t<key>Content</key>\n\t\t\t<string>GUID_partition_scheme</string>\n\
+    \t\t\t<key>DeviceIdentifier</key>\n\t\t\t<string>disk10</string>\n\t\t\t<key>OSInternal</key>\n\
+    \t\t\t<false/>\n\t\t\t<key>Partitions</key>\n\t\t\t<array>\n\t\t\t\t<dict>\n\t\
+    \t\t\t\t<key>Content</key>\n\t\t\t\t\t<string>EFI</string>\n\t\t\t\t\t<key>DeviceIdentifier</key>\n\
+    \t\t\t\t\t<string>disk10s1</string>\n\t\t\t\t\t<key>DiskUUID</key>\n\t\t\t\t\t\
+    <string>2EFEBD46-9FD7-497F-8FC5-C2DE5E7E39DD</string>\n\t\t\t\t\t<key>Size</key>\n\
+    \t\t\t\t\t<integer>209715200</integer>\n\t\t\t\t\t<key>VolumeName</key>\n\t\t\t\
+    \t\t<string>EFI</string>\n\t\t\t\t\t<key>VolumeUUID</key>\n\t\t\t\t\t<string>0E239BC6-F960-3107-89CF-1C97F78BB46B</string>\n\
+    \t\t\t\t</dict>\n\t\t\t\t<dict>\n\t\t\t\t\t<key>Content</key>\n\t\t\t\t\t<string>Apple_APFS</string>\n\
+    \t\t\t\t\t<key>DeviceIdentifier</key>\n\t\t\t\t\t<string>disk10s2</string>\n\t\
+    \t\t\t\t<key>DiskUUID</key>\n\t\t\t\t\t<string>016F436C-A251-40CE-8A88-B14486D6C6DC</string>\n\
+    \t\t\t\t\t<key>Size</key>\n\t\t\t\t\t<integer>4000542842880</integer>\n\t\t\t\t\
+    </dict>\n\t\t\t</array>\n\t\t\t<key>Size</key>\n\t\t\t<integer>4000752599040</integer>\n\
+    \t\t</dict>\n\t\t<dict>\n\t\t\t<key>APFSPhysicalStores</key>\n\t\t\t<array>\n\t\
+    \t\t\t<dict>\n\t\t\t\t\t<key>DeviceIdentifier</key>\n\t\t\t\t\t<string>disk9s2</string>\n\
+    \t\t\t\t</dict>\n\t\t\t</array>\n\t\t\t<key>APFSVolumes</key>\n\t\t\t<array>\n\
+    \t\t\t\t<dict>\n\t\t\t\t\t<key>CapacityInUse</key>\n\t\t\t\t\t<integer>40960</integer>\n\
+    \t\t\t\t\t<key>DeviceIdentifier</key>\n\t\t\t\t\t<string>disk11s2</string>\n\t\
+    \t\t\t\t<key>DiskUUID</key>\n\t\t\t\t\t<string>E0B3541E-7402-48C5-BAC9-53CA4E8A76F1</string>\n\
+    \t\t\t\t\t<key>MountedSnapshots</key>\n\t\t\t\t\t<array/>\n\t\t\t\t\t<key>OSInternal</key>\n\
+    \t\t\t\t\t<false/>\n\t\t\t\t\t<key>Size</key>\n\t\t\t\t\t<integer>4000442179584</integer>\n\
+    \t\t\t\t\t<key>VolumeName</key>\n\t\t\t\t\t<string>Preboot</string>\n\t\t\t\t\t\
+    <key>VolumeUUID</key>\n\t\t\t\t\t<string>E0B3541E-7402-48C5-BAC9-53CA4E8A76F1</string>\n\
+    \t\t\t\t</dict>\n\t\t\t\t<dict>\n\t\t\t\t\t<key>CapacityInUse</key>\n\t\t\t\t\t\
+    <integer>40960</integer>\n\t\t\t\t\t<key>DeviceIdentifier</key>\n\t\t\t\t\t<string>disk11s3</string>\n\
+    \t\t\t\t\t<key>DiskUUID</key>\n\t\t\t\t\t<string>FABE058B-068C-4975-9A0C-D1C23C989C4C</string>\n\
+    \t\t\t\t\t<key>MountedSnapshots</key>\n\t\t\t\t\t<array/>\n\t\t\t\t\t<key>OSInternal</key>\n\
+    \t\t\t\t\t<false/>\n\t\t\t\t\t<key>Size</key>\n\t\t\t\t\t<integer>4000442179584</integer>\n\
+    \t\t\t\t\t<key>VolumeName</key>\n\t\t\t\t\t<string>Recovery</string>\n\t\t\t\t\
+    \t<key>VolumeUUID</key>\n\t\t\t\t\t<string>FABE058B-068C-4975-9A0C-D1C23C989C4C</string>\n\
+    \t\t\t\t</dict>\n\t\t\t\t<dict>\n\t\t\t\t\t<key>CapacityInUse</key>\n\t\t\t\t\t\
+    <integer>40960</integer>\n\t\t\t\t\t<key>DeviceIdentifier</key>\n\t\t\t\t\t<string>disk11s4</string>\n\
+    \t\t\t\t\t<key>DiskUUID</key>\n\t\t\t\t\t<string>868BC298-B4E1-45B6-A72D-3878A7DB72DE</string>\n\
+    \t\t\t\t\t<key>MountedSnapshots</key>\n\t\t\t\t\t<array/>\n\t\t\t\t\t<key>OSInternal</key>\n\
+    \t\t\t\t\t<false/>\n\t\t\t\t\t<key>Size</key>\n\t\t\t\t\t<integer>4000442179584</integer>\n\
+    \t\t\t\t\t<key>VolumeName</key>\n\t\t\t\t\t<string>VM</string>\n\t\t\t\t\t<key>VolumeUUID</key>\n\
+    \t\t\t\t\t<string>868BC298-B4E1-45B6-A72D-3878A7DB72DE</string>\n\t\t\t\t</dict>\n\
+    \t\t\t\t<dict>\n\t\t\t\t\t<key>CapacityInUse</key>\n\t\t\t\t\t<integer>1737586393088</integer>\n\
+    \t\t\t\t\t<key>DeviceIdentifier</key>\n\t\t\t\t\t<string>disk11s5</string>\n\t\
+    \t\t\t\t<key>DiskUUID</key>\n\t\t\t\t\t<string>DD091EC8-661E-4378-BD23-62C7879D03D9</string>\n\
+    \t\t\t\t\t<key>MountPoint</key>\n\t\t\t\t\t<string>/Volumes/Buckeye</string>\n\
+    \t\t\t\t\t<key>MountedSnapshots</key>\n\t\t\t\t\t<array/>\n\t\t\t\t\t<key>OSInternal</key>\n\
+    \t\t\t\t\t<false/>\n\t\t\t\t\t<key>Size</key>\n\t\t\t\t\t<integer>4000442179584</integer>\n\
+    \t\t\t\t\t<key>VolumeName</key>\n\t\t\t\t\t<string>Buckeye</string>\n\t\t\t\t\t\
+    <key>VolumeUUID</key>\n\t\t\t\t\t<string>DD091EC8-661E-4378-BD23-62C7879D03D9</string>\n\
+    \t\t\t\t</dict>\n\t\t\t</array>\n\t\t\t<key>Content</key>\n\t\t\t<string>Apple_APFS_Container</string>\n\
+    \t\t\t<key>DeviceIdentifier</key>\n\t\t\t<string>disk11</string>\n\t\t\t<key>OSInternal</key>\n\
+    \t\t\t<false/>\n\t\t\t<key>Partitions</key>\n\t\t\t<array/>\n\t\t\t<key>Size</key>\n\
+    \t\t\t<integer>4000442179584</integer>\n\t\t</dict>\n\t\t<dict>\n\t\t\t<key>APFSPhysicalStores</key>\n\
+    \t\t\t<array>\n\t\t\t\t<dict>\n\t\t\t\t\t<key>DeviceIdentifier</key>\n\t\t\t\t\
+    \t<string>disk10s2</string>\n\t\t\t\t</dict>\n\t\t\t</array>\n\t\t\t<key>APFSVolumes</key>\n\
+    \t\t\t<array>\n\t\t\t\t<dict>\n\t\t\t\t\t<key>CapacityInUse</key>\n\t\t\t\t\t\
+    <integer>670644645888</integer>\n\t\t\t\t\t<key>DeviceIdentifier</key>\n\t\t\t\
+    \t\t<string>disk12s1</string>\n\t\t\t\t\t<key>DiskUUID</key>\n\t\t\t\t\t<string>A9A7D6BB-49AF-4269-AD88-435987880F3B</string>\n\
+    \t\t\t\t\t<key>MountPoint</key>\n\t\t\t\t\t<string>/Volumes/Sycamore</string>\n\
+    \t\t\t\t\t<key>MountedSnapshots</key>\n\t\t\t\t\t<array/>\n\t\t\t\t\t<key>OSInternal</key>\n\
+    \t\t\t\t\t<false/>\n\t\t\t\t\t<key>Size</key>\n\t\t\t\t\t<integer>4000542842880</integer>\n\
+    \t\t\t\t\t<key>VolumeName</key>\n\t\t\t\t\t<string>Sycamore</string>\n\t\t\t\t\
+    \t<key>VolumeUUID</key>\n\t\t\t\t\t<string>A9A7D6BB-49AF-4269-AD88-435987880F3B</string>\n\
+    \t\t\t\t</dict>\n\t\t\t</array>\n\t\t\t<key>Content</key>\n\t\t\t<string>Apple_APFS_Container</string>\n\
+    \t\t\t<key>DeviceIdentifier</key>\n\t\t\t<string>disk12</string>\n\t\t\t<key>OSInternal</key>\n\
+    \t\t\t<false/>\n\t\t\t<key>Partitions</key>\n\t\t\t<array/>\n\t\t\t<key>Size</key>\n\
+    \t\t\t<integer>4000542842880</integer>\n\t\t</dict>\n\t\t<dict>\n\t\t\t<key>Content</key>\n\
+    \t\t\t<string>GUID_partition_scheme</string>\n\t\t\t<key>DeviceIdentifier</key>\n\
+    \t\t\t<string>disk13</string>\n\t\t\t<key>OSInternal</key>\n\t\t\t<false/>\n\t\
+    \t\t<key>Partitions</key>\n\t\t\t<array>\n\t\t\t\t<dict>\n\t\t\t\t\t<key>Content</key>\n\
+    \t\t\t\t\t<string>EFI</string>\n\t\t\t\t\t<key>DeviceIdentifier</key>\n\t\t\t\t\
+    \t<string>disk13s1</string>\n\t\t\t\t\t<key>DiskUUID</key>\n\t\t\t\t\t<string>412C8E3E-677B-4DAF-942A-7B84AD8CC625</string>\n\
+    \t\t\t\t\t<key>Size</key>\n\t\t\t\t\t<integer>209715200</integer>\n\t\t\t\t\t\
+    <key>VolumeName</key>\n\t\t\t\t\t<string>EFI</string>\n\t\t\t\t\t<key>VolumeUUID</key>\n\
+    \t\t\t\t\t<string>0E239BC6-F960-3107-89CF-1C97F78BB46B</string>\n\t\t\t\t</dict>\n\
+    \t\t\t\t<dict>\n\t\t\t\t\t<key>Content</key>\n\t\t\t\t\t<string>Apple_APFS</string>\n\
+    \t\t\t\t\t<key>DeviceIdentifier</key>\n\t\t\t\t\t<string>disk13s2</string>\n\t\
+    \t\t\t\t<key>DiskUUID</key>\n\t\t\t\t\t<string>44B114F0-8FD5-4B09-82F1-D8A96AB24AEF</string>\n\
+    \t\t\t\t\t<key>Size</key>\n\t\t\t\t\t<integer>3000212914176</integer>\n\t\t\t\t\
+    </dict>\n\t\t\t</array>\n\t\t\t<key>Size</key>\n\t\t\t<integer>3000558944256</integer>\n\
+    \t\t</dict>\n\t\t<dict>\n\t\t\t<key>APFSPhysicalStores</key>\n\t\t\t<array>\n\t\
+    \t\t\t<dict>\n\t\t\t\t\t<key>DeviceIdentifier</key>\n\t\t\t\t\t<string>disk13s2</string>\n\
+    \t\t\t\t</dict>\n\t\t\t</array>\n\t\t\t<key>APFSVolumes</key>\n\t\t\t<array>\n\
+    \t\t\t\t<dict>\n\t\t\t\t\t<key>CapacityInUse</key>\n\t\t\t\t\t<integer>323752415232</integer>\n\
+    \t\t\t\t\t<key>DeviceIdentifier</key>\n\t\t\t\t\t<string>disk14s1</string>\n\t\
+    \t\t\t\t<key>DiskUUID</key>\n\t\t\t\t\t<string>B3EFF6CE-65FF-4545-9B62-3ADCB4061C2C</string>\n\
+    \t\t\t\t\t<key>MountPoint</key>\n\t\t\t\t\t<string>/Volumes/Bluebox</string>\n\
+    \t\t\t\t\t<key>MountedSnapshots</key>\n\t\t\t\t\t<array/>\n\t\t\t\t\t<key>OSInternal</key>\n\
+    \t\t\t\t\t<false/>\n\t\t\t\t\t<key>Size</key>\n\t\t\t\t\t<integer>3000212914176</integer>\n\
+    \t\t\t\t\t<key>VolumeName</key>\n\t\t\t\t\t<string>Bluebox</string>\n\t\t\t\t\t\
+    <key>VolumeUUID</key>\n\t\t\t\t\t<string>B3EFF6CE-65FF-4545-9B62-3ADCB4061C2C</string>\n\
+    \t\t\t\t</dict>\n\t\t\t</array>\n\t\t\t<key>Content</key>\n\t\t\t<string>Apple_APFS_Container</string>\n\
+    \t\t\t<key>DeviceIdentifier</key>\n\t\t\t<string>disk14</string>\n\t\t\t<key>OSInternal</key>\n\
+    \t\t\t<false/>\n\t\t\t<key>Partitions</key>\n\t\t\t<array/>\n\t\t\t<key>Size</key>\n\
+    \t\t\t<integer>3000212914176</integer>\n\t\t</dict>\n\t\t<dict>\n\t\t\t<key>Content</key>\n\
+    \t\t\t<string>GUID_partition_scheme</string>\n\t\t\t<key>DeviceIdentifier</key>\n\
+    \t\t\t<string>disk15</string>\n\t\t\t<key>OSInternal</key>\n\t\t\t<false/>\n\t\
+    \t\t<key>Partitions</key>\n\t\t\t<array>\n\t\t\t\t<dict>\n\t\t\t\t\t<key>Content</key>\n\
+    \t\t\t\t\t<string>EFI</string>\n\t\t\t\t\t<key>DeviceIdentifier</key>\n\t\t\t\t\
+    \t<string>disk15s1</string>\n\t\t\t\t\t<key>DiskUUID</key>\n\t\t\t\t\t<string>1F84850E-F040-4B96-A119-B5A32698D271</string>\n\
+    \t\t\t\t\t<key>Size</key>\n\t\t\t\t\t<integer>209715200</integer>\n\t\t\t\t\t\
+    <key>VolumeName</key>\n\t\t\t\t\t<string>EFI</string>\n\t\t\t\t\t<key>VolumeUUID</key>\n\
+    \t\t\t\t\t<string>0E239BC6-F960-3107-89CF-1C97F78BB46B</string>\n\t\t\t\t</dict>\n\
+    \t\t\t\t<dict>\n\t\t\t\t\t<key>Content</key>\n\t\t\t\t\t<string>Apple_HFS</string>\n\
+    \t\t\t\t\t<key>DeviceIdentifier</key>\n\t\t\t\t\t<string>disk15s2</string>\n\t\
+    \t\t\t\t<key>DiskUUID</key>\n\t\t\t\t\t<string>52177655-7A54-46A5-830B-A76F016FF717</string>\n\
+    \t\t\t\t\t<key>MountPoint</key>\n\t\t\t\t\t<string>/Volumes/OrangeBox</string>\n\
+    \t\t\t\t\t<key>Size</key>\n\t\t\t\t\t<integer>2000054960128</integer>\n\t\t\t\t\
+    \t<key>VolumeName</key>\n\t\t\t\t\t<string>OrangeBox</string>\n\t\t\t\t\t<key>VolumeUUID</key>\n\
+    \t\t\t\t\t<string>EE3A1560-F03F-3E4D-8BAC-01727D2CDA93</string>\n\t\t\t\t</dict>\n\
+    \t\t\t</array>\n\t\t\t<key>Size</key>\n\t\t\t<integer>2000398934016</integer>\n\
+    \t\t</dict>\n\t\t<dict>\n\t\t\t<key>Content</key>\n\t\t\t<string>GUID_partition_scheme</string>\n\
+    \t\t\t<key>DeviceIdentifier</key>\n\t\t\t<string>disk16</string>\n\t\t\t<key>OSInternal</key>\n\
+    \t\t\t<false/>\n\t\t\t<key>Partitions</key>\n\t\t\t<array>\n\t\t\t\t<dict>\n\t\
+    \t\t\t\t<key>Content</key>\n\t\t\t\t\t<string>EFI</string>\n\t\t\t\t\t<key>DeviceIdentifier</key>\n\
+    \t\t\t\t\t<string>disk16s1</string>\n\t\t\t\t\t<key>DiskUUID</key>\n\t\t\t\t\t\
+    <string>C99054DB-FD41-46DB-BC33-AE9B106E1D7B</string>\n\t\t\t\t\t<key>Size</key>\n\
+    \t\t\t\t\t<integer>209715200</integer>\n\t\t\t\t\t<key>VolumeName</key>\n\t\t\t\
+    \t\t<string>EFI</string>\n\t\t\t\t\t<key>VolumeUUID</key>\n\t\t\t\t\t<string>0E239BC6-F960-3107-89CF-1C97F78BB46B</string>\n\
+    \t\t\t\t</dict>\n\t\t\t\t<dict>\n\t\t\t\t\t<key>Content</key>\n\t\t\t\t\t<string>Apple_APFS</string>\n\
+    \t\t\t\t\t<key>DeviceIdentifier</key>\n\t\t\t\t\t<string>disk16s2</string>\n\t\
+    \t\t\t\t<key>DiskUUID</key>\n\t\t\t\t\t<string>02D9CF08-E762-4F81-9E5C-DC9087E208E2</string>\n\
+    \t\t\t\t\t<key>Size</key>\n\t\t\t\t\t<integer>4000542842880</integer>\n\t\t\t\t\
+    </dict>\n\t\t\t</array>\n\t\t\t<key>Size</key>\n\t\t\t<integer>4000752599040</integer>\n\
+    \t\t</dict>\n\t\t<dict>\n\t\t\t<key>APFSPhysicalStores</key>\n\t\t\t<array>\n\t\
+    \t\t\t<dict>\n\t\t\t\t\t<key>DeviceIdentifier</key>\n\t\t\t\t\t<string>disk16s2</string>\n\
+    \t\t\t\t</dict>\n\t\t\t</array>\n\t\t\t<key>APFSVolumes</key>\n\t\t\t<array>\n\
+    \t\t\t\t<dict>\n\t\t\t\t\t<key>CapacityInUse</key>\n\t\t\t\t\t<integer>1728890818560</integer>\n\
+    \t\t\t\t\t<key>DeviceIdentifier</key>\n\t\t\t\t\t<string>disk17s2</string>\n\t\
+    \t\t\t\t<key>DiskUUID</key>\n\t\t\t\t\t<string>E2340C56-C954-4422-B71A-68910F377974</string>\n\
+    \t\t\t\t\t<key>MountPoint</key>\n\t\t\t\t\t<string>/Volumes/MyDrive</string>\n\
+    \t\t\t\t\t<key>MountedSnapshots</key>\n\t\t\t\t\t<array/>\n\t\t\t\t\t<key>OSInternal</key>\n\
+    \t\t\t\t\t<false/>\n\t\t\t\t\t<key>Size</key>\n\t\t\t\t\t<integer>4000542842880</integer>\n\
+    \t\t\t\t\t<key>VolumeName</key>\n\t\t\t\t\t<string>MyDrive</string>\n\t\t\t\t\t\
+    <key>VolumeUUID</key>\n\t\t\t\t\t<string>E2340C56-C954-4422-B71A-68910F377974</string>\n\
+    \t\t\t\t</dict>\n\t\t\t</array>\n\t\t\t<key>Content</key>\n\t\t\t<string>Apple_APFS_Container</string>\n\
+    \t\t\t<key>DeviceIdentifier</key>\n\t\t\t<string>disk17</string>\n\t\t\t<key>OSInternal</key>\n\
+    \t\t\t<false/>\n\t\t\t<key>Partitions</key>\n\t\t\t<array/>\n\t\t\t<key>Size</key>\n\
+    \t\t\t<integer>4000542842880</integer>\n\t\t</dict>\n\t\t<dict>\n\t\t\t<key>APFSPhysicalStores</key>\n\
+    \t\t\t<array>\n\t\t\t\t<dict>\n\t\t\t\t\t<key>DeviceIdentifier</key>\n\t\t\t\t\
+    \t<string>disk5s1</string>\n\t\t\t\t</dict>\n\t\t\t</array>\n\t\t\t<key>APFSVolumes</key>\n\
+    \t\t\t<array>\n\t\t\t\t<dict>\n\t\t\t\t\t<key>CapacityInUse</key>\n\t\t\t\t\t\
+    <integer>136548352</integer>\n\t\t\t\t\t<key>DeviceIdentifier</key>\n\t\t\t\t\t\
+    <string>disk18s1</string>\n\t\t\t\t\t<key>DiskUUID</key>\n\t\t\t\t\t<string>EF0FE7D9-0C64-428A-9AEF-6A6899F96E27</string>\n\
+    \t\t\t\t\t<key>MountPoint</key>\n\t\t\t\t\t<string>/Volumes/Cypress</string>\n\
+    \t\t\t\t\t<key>MountedSnapshots</key>\n\t\t\t\t\t<array/>\n\t\t\t\t\t<key>OSInternal</key>\n\
+    \t\t\t\t\t<false/>\n\t\t\t\t\t<key>Size</key>\n\t\t\t\t\t<integer>255979520</integer>\n\
+    \t\t\t\t\t<key>VolumeName</key>\n\t\t\t\t\t<string>Cypress</string>\n\t\t\t\t\t\
+    <key>VolumeUUID</key>\n\t\t\t\t\t<string>EF0FE7D9-0C64-428A-9AEF-6A6899F96E27</string>\n\
+    \t\t\t\t</dict>\n\t\t\t</array>\n\t\t\t<key>Content</key>\n\t\t\t<string>Apple_APFS_Container</string>\n\
+    \t\t\t<key>DeviceIdentifier</key>\n\t\t\t<string>disk18</string>\n\t\t\t<key>OSInternal</key>\n\
+    \t\t\t<false/>\n\t\t\t<key>Partitions</key>\n\t\t\t<array/>\n\t\t\t<key>Size</key>\n\
+    \t\t\t<integer>255979520</integer>\n\t\t</dict>\n\t</array>\n\t<key>VolumesFromDisks</key>\n\
+    \t<array>\n\t\t<string>iSCPreboot</string>\n\t\t<string>xART</string>\n\t\t<string>Hardware</string>\n\
+    \t\t<string>Macintosh HD</string>\n\t\t<string>Preboot</string>\n\t\t<string>Update</string>\n\
+    \t\t<string>Data</string>\n\t\t<string>VM</string>\n\t\t<string>Sequoia</string>\n\
+    \t\t<string>CedarBox</string>\n\t\t<string>Buckeye</string>\n\t\t<string>Sycamore</string>\n\
+    \t\t<string>Bluebox</string>\n\t\t<string>OrangeBox</string>\n\t\t<string>MyDrive</string>\n\
+    \t\t<string>Cypress</string>\n\t</array>\n\t<key>WholeDisks</key>\n\t<array>\n\
+    \t\t<string>disk0</string>\n\t\t<string>disk1</string>\n\t\t<string>disk2</string>\n\
+    \t\t<string>disk3</string>\n\t\t<string>disk5</string>\n\t\t<string>disk6</string>\n\
+    \t\t<string>disk7</string>\n\t\t<string>disk8</string>\n\t\t<string>disk9</string>\n\
+    \t\t<string>disk10</string>\n\t\t<string>disk11</string>\n\t\t<string>disk12</string>\n\
+    \t\t<string>disk13</string>\n\t\t<string>disk14</string>\n\t\t<string>disk15</string>\n\
+    \t\t<string>disk16</string>\n\t\t<string>disk17</string>\n\t\t<string>disk18</string>\n\
+    \t</array>\n</dict>\n</plist>"
+  hostname: Mac-mini.localdomain
+  memory:
+    SPMemoryDataType:
+    - SPMemoryDataType: 48 GB
+      dimm_manufacturer: Hynix
+      dimm_type: LPDDR5
+  network_interfaces: "lo0: flags=8049<UP,LOOPBACK,RUNNING,MULTICAST> mtu 16384\n\t\
+    options=1203<RXCSUM,TXCSUM,TXSTATUS,SW_TIMESTAMP>\n\tinet 127.0.0.1 netmask 0xff000000\n\
+    \tinet6 ::1 prefixlen 128 \n\tinet6 fe80::1%lo0 prefixlen 64 scopeid 0x1 \n\t\
+    nd6 options=201<PERFORMNUD,DAD>\ngif0: flags=8010<POINTOPOINT,MULTICAST> mtu 1280\n\
+    stf0: flags=0<> mtu 1280\nanpi0: flags=8863<UP,BROADCAST,SMART,RUNNING,SIMPLEX,MULTICAST>\
+    \ mtu 1500\n\toptions=400<CHANNEL_IO>\n\tether 12:f5:e8:cc:97:52\n\tmedia: none\n\
+    \tstatus: inactive\nanpi1: flags=8863<UP,BROADCAST,SMART,RUNNING,SIMPLEX,MULTICAST>\
+    \ mtu 1500\n\toptions=400<CHANNEL_IO>\n\tether 12:f5:e8:cc:97:53\n\tmedia: none\n\
+    \tstatus: inactive\nanpi2: flags=8863<UP,BROADCAST,SMART,RUNNING,SIMPLEX,MULTICAST>\
+    \ mtu 1500\n\toptions=400<CHANNEL_IO>\n\tether 12:f5:e8:cc:97:54\n\tmedia: none\n\
+    \tstatus: inactive\nen0: flags=8863<UP,BROADCAST,SMART,RUNNING,SIMPLEX,MULTICAST>\
+    \ mtu 1500\n\toptions=50b<RXCSUM,TXCSUM,VLAN_HWTAGGING,AV,CHANNEL_IO>\n\tether\
+    \ d0:11:e5:24:db:a8\n\tinet6 fe80::fc:76b5:fcb8:2043%en0 prefixlen 64 secured\
+    \ scopeid 0x7 \n\tinet 192.168.1.226 netmask 0xffffff00 broadcast 192.168.1.255\n\
+    \tinet6 fd51:ddc8:ae59:e48:df:83ec:49de:ccfc prefixlen 64 autoconf secured \n\t\
+    nd6 options=201<PERFORMNUD,DAD>\n\tmedia: autoselect (1000baseT <full-duplex>)\n\
+    \tstatus: active\nen5: flags=8863<UP,BROADCAST,SMART,RUNNING,SIMPLEX,MULTICAST>\
+    \ mtu 1500\n\toptions=400<CHANNEL_IO>\n\tether 12:f5:e8:cc:97:32\n\tnd6 options=201<PERFORMNUD,DAD>\n\
+    \tmedia: none\n\tstatus: inactive\nen6: flags=8863<UP,BROADCAST,SMART,RUNNING,SIMPLEX,MULTICAST>\
+    \ mtu 1500\n\toptions=400<CHANNEL_IO>\n\tether 12:f5:e8:cc:97:33\n\tnd6 options=201<PERFORMNUD,DAD>\n\
+    \tmedia: none\n\tstatus: inactive\nen7: flags=8863<UP,BROADCAST,SMART,RUNNING,SIMPLEX,MULTICAST>\
+    \ mtu 1500\n\toptions=400<CHANNEL_IO>\n\tether 12:f5:e8:cc:97:34\n\tnd6 options=201<PERFORMNUD,DAD>\n\
+    \tmedia: none\n\tstatus: inactive\nen2: flags=8963<UP,BROADCAST,SMART,RUNNING,PROMISC,SIMPLEX,MULTICAST>\
+    \ mtu 1500\n\toptions=460<TSO4,TSO6,CHANNEL_IO>\n\tether 36:92:ae:21:8b:00\n\t\
+    media: autoselect <full-duplex>\n\tstatus: inactive\nen3: flags=8963<UP,BROADCAST,SMART,RUNNING,PROMISC,SIMPLEX,MULTICAST>\
+    \ mtu 1500\n\toptions=460<TSO4,TSO6,CHANNEL_IO>\n\tether 36:92:ae:21:8b:04\n\t\
+    media: autoselect <full-duplex>\n\tstatus: inactive\nen4: flags=8963<UP,BROADCAST,SMART,RUNNING,PROMISC,SIMPLEX,MULTICAST>\
+    \ mtu 1500\n\toptions=460<TSO4,TSO6,CHANNEL_IO>\n\tether 36:92:ae:21:8b:08\n\t\
+    media: autoselect <full-duplex>\n\tstatus: inactive\nbridge0: flags=8863<UP,BROADCAST,SMART,RUNNING,SIMPLEX,MULTICAST>\
+    \ mtu 1500\n\toptions=63<RXCSUM,TXCSUM,TSO4,TSO6>\n\tether 36:92:ae:21:8b:00\n\
+    \tConfiguration:\n\t\tid 0:0:0:0:0:0 priority 0 hellotime 0 fwddelay 0\n\t\tmaxage\
+    \ 0 holdcnt 0 proto stp maxaddr 100 timeout 1200\n\t\troot id 0:0:0:0:0:0 priority\
+    \ 0 ifcost 0 port 0\n\t\tipfilter disabled flags 0x0\n\tmember: en2 flags=3<LEARNING,DISCOVER>\n\
+    \t        ifmaxaddr 0 port 11 priority 0 path cost 0\n\tmember: en3 flags=3<LEARNING,DISCOVER>\n\
+    \t        ifmaxaddr 0 port 12 priority 0 path cost 0\n\tmember: en4 flags=3<LEARNING,DISCOVER>\n\
+    \t        ifmaxaddr 0 port 13 priority 0 path cost 0\n\tnd6 options=201<PERFORMNUD,DAD>\n\
+    \tmedia: <unknown type>\n\tstatus: inactive\nfeth8618: flags=8943<UP,BROADCAST,RUNNING,PROMISC,SIMPLEX,MULTICAST>\
+    \ mtu 2800\n\toptions=8<VLAN_HWTAGGING>\n\tether 66:65:74:68:21:aa\n\tpeer: feth3618\n\
+    \tmedia: autoselect (10Gbase-T <full-duplex>)\n\tstatus: active\nfeth3618: flags=8843<UP,BROADCAST,RUNNING,SIMPLEX,MULTICAST>\
+    \ metric 5000 mtu 2800\n\toptions=8<VLAN_HWTAGGING>\n\tether a6:40:91:34:46:b5\n\
+    \tinet 10.147.17.172 netmask 0xffffff00 broadcast 10.147.17.255\n\tinet6 fe80::a440:91ff:fe34:46b5%feth3618\
+    \ prefixlen 64 scopeid 0x12 \n\tinet6 fcf0:c06d:fd83:fe57:1f1b::1 prefixlen 40\
+    \ \n\tpeer: feth8618\n\tnd6 options=201<PERFORMNUD,DAD>\n\tmedia: autoselect (10Gbase-T\
+    \ <full-duplex>)\n\tstatus: active\nap1: flags=8863<UP,BROADCAST,SMART,RUNNING,SIMPLEX,MULTICAST>\
+    \ mtu 1500\n\toptions=6460<TSO4,TSO6,CHANNEL_IO,PARTIAL_CSUM,ZEROINVERT_CSUM>\n\
+    \tether 86:8e:e4:f5:59:15\n\tnd6 options=201<PERFORMNUD,DAD>\n\tmedia: autoselect\
+    \ (none)\n\tstatus: inactive\nen1: flags=8863<UP,BROADCAST,SMART,RUNNING,SIMPLEX,MULTICAST>\
+    \ mtu 1500\n\toptions=6460<TSO4,TSO6,CHANNEL_IO,PARTIAL_CSUM,ZEROINVERT_CSUM>\n\
+    \tether e6:77:9f:a6:59:ae\n\tinet6 fe80::4d:f4bd:52c:ca51%en1 prefixlen 64 secured\
+    \ scopeid 0xf \n\tinet6 fd51:ddc8:ae59:e48:103e:8416:8499:a8ed prefixlen 64 autoconf\
+    \ secured \n\tinet 192.168.1.57 netmask 0xffffff00 broadcast 192.168.1.255\n\t\
+    nd6 options=201<PERFORMNUD,DAD>\n\tmedia: autoselect\n\tstatus: active\nawdl0:\
+    \ flags=8863<UP,BROADCAST,SMART,RUNNING,SIMPLEX,MULTICAST> mtu 1500\n\toptions=6460<TSO4,TSO6,CHANNEL_IO,PARTIAL_CSUM,ZEROINVERT_CSUM>\n\
+    \tether ae:86:8e:4b:2d:c2\n\tinet6 fe80::ac86:8eff:fe4b:2dc2%awdl0 prefixlen 64\
+    \ scopeid 0x13 \n\tnd6 options=201<PERFORMNUD,DAD>\n\tmedia: autoselect\n\tstatus:\
+    \ active\nllw0: flags=8863<UP,BROADCAST,SMART,RUNNING,SIMPLEX,MULTICAST> mtu 1500\n\
+    \toptions=400<CHANNEL_IO>\n\tether ae:86:8e:4b:2d:c2\n\tinet6 fe80::ac86:8eff:fe4b:2dc2%llw0\
+    \ prefixlen 64 scopeid 0x14 \n\tnd6 options=201<PERFORMNUD,DAD>\n\tmedia: autoselect\
+    \ (none)\nutun0: flags=8051<UP,POINTOPOINT,RUNNING,MULTICAST> mtu 1500\n\tinet6\
+    \ fe80::d5a2:2429:920a:4028%utun0 prefixlen 64 scopeid 0x15 \n\tnd6 options=201<PERFORMNUD,DAD>\n\
+    utun1: flags=8051<UP,POINTOPOINT,RUNNING,MULTICAST> mtu 1380\n\tinet6 fe80::3188:e5d9:3b8:dd37%utun1\
+    \ prefixlen 64 scopeid 0x16 \n\tnd6 options=201<PERFORMNUD,DAD>\nutun2: flags=8051<UP,POINTOPOINT,RUNNING,MULTICAST>\
+    \ mtu 2000\n\tinet6 fe80::97f8:6f9:3868:e36b%utun2 prefixlen 64 scopeid 0x17 \n\
+    \tnd6 options=201<PERFORMNUD,DAD>\nutun3: flags=8051<UP,POINTOPOINT,RUNNING,MULTICAST>\
+    \ mtu 1000\n\tinet6 fe80::ce81:b1c:bd2c:69e%utun3 prefixlen 64 scopeid 0x18 \n\
+    \tnd6 options=201<PERFORMNUD,DAD>\nutun4: flags=8051<UP,POINTOPOINT,RUNNING,MULTICAST>\
+    \ mtu 1380\n\tinet6 fe80::3246:b64f:a6a9:ad4e%utun4 prefixlen 64 scopeid 0x19\
+    \ \n\tnd6 options=201<PERFORMNUD,DAD>\nutun5: flags=8051<UP,POINTOPOINT,RUNNING,MULTICAST>\
+    \ mtu 1380\n\tinet6 fe80::932a:7af5:cc73:554f%utun5 prefixlen 64 scopeid 0x1a\
+    \ \n\tnd6 options=201<PERFORMNUD,DAD>\nutun6: flags=8051<UP,POINTOPOINT,RUNNING,MULTICAST>\
+    \ mtu 1380\n\tinet6 fe80::1ba2:301a:da63:6567%utun6 prefixlen 64 scopeid 0x1b\
+    \ \n\tnd6 options=201<PERFORMNUD,DAD>\nutun7: flags=8051<UP,POINTOPOINT,RUNNING,MULTICAST>\
+    \ mtu 1380\n\tinet6 fe80::56a7:8412:1bc5:fff2%utun7 prefixlen 64 scopeid 0x1c\
+    \ \n\tnd6 options=201<PERFORMNUD,DAD>\nutun8: flags=8051<UP,POINTOPOINT,RUNNING,MULTICAST>\
+    \ mtu 1380\n\tinet6 fe80::4993:8f88:a1ff:fe94%utun8 prefixlen 64 scopeid 0x1d\
+    \ \n\tnd6 options=201<PERFORMNUD,DAD>\nutun9: flags=8051<UP,POINTOPOINT,RUNNING,MULTICAST>\
+    \ mtu 1380\n\tinet6 fe80::d0fa:98a4:af54:834%utun9 prefixlen 64 scopeid 0x1e \n\
+    \tnd6 options=201<PERFORMNUD,DAD>"
+  os: Darwin
+  os_release: 24.5.0
+  storage:
+    SPStorageDataType:
+    - _name: Data
+      bsd_name: disk3s5
+      file_system: APFS
+      free_space_in_bytes: 2863390564352
+      ignore_ownership: 'no'
+      mount_point: /System/Volumes/Data
+      physical_drive:
+        device_name: APPLE SSD AP4096Z
+        is_internal_disk: 'yes'
+        media_name: AppleAPFSMedia
+        medium_type: ssd
+        partition_map_type: unknown_partition_map_type
+        protocol: Apple Fabric
+        smart_status: Verified
+      size_in_bytes: 3996329328640
+      volume_uuid: 02C90976-45DB-4171-9FFA-433B003C7F50
+      writable: 'yes'
+    - _name: Sequoia
+      bsd_name: disk7s1
+      file_system: APFS
+      free_space_in_bytes: 3054028550144
+      ignore_ownership: 'no'
+      mount_point: /Volumes/Sequoia
+      physical_drive:
+        device_name: Elements 25A3
+        is_internal_disk: 'no'
+        media_name: AppleAPFSMedia
+        partition_map_type: unknown_partition_map_type
+        protocol: USB
+      size_in_bytes: 8001319559168
+      volume_uuid: 7AABE039-A741-4C92-8544-7D79E313920C
+      writable: 'yes'
+    - _name: Buckeye
+      bsd_name: disk11s5
+      file_system: Case-sensitive APFS
+      free_space_in_bytes: 2262451314688
+      ignore_ownership: 'yes'
+      mount_point: /Volumes/Buckeye
+      physical_drive:
+        device_name: My Book 25EE
+        is_internal_disk: 'no'
+        media_name: AppleAPFSMedia
+        partition_map_type: unknown_partition_map_type
+        protocol: USB
+      size_in_bytes: 4000442179584
+      volume_uuid: DD091EC8-661E-4378-BD23-62C7879D03D9
+      writable: 'yes'
+    - _name: Sycamore
+      bsd_name: disk12s1
+      file_system: APFS
+      free_space_in_bytes: 3329412976640
+      ignore_ownership: 'no'
+      mount_point: /Volumes/Sycamore
+      physical_drive:
+        device_name: ArmorATD
+        is_internal_disk: 'no'
+        media_name: AppleAPFSMedia
+        medium_type: rotational
+        partition_map_type: unknown_partition_map_type
+        protocol: USB
+      size_in_bytes: 4000542842880
+      volume_uuid: A9A7D6BB-49AF-4269-AD88-435987880F3B
+      writable: 'yes'
+    - _name: Bluebox
+      bsd_name: disk14s1
+      file_system: Case-sensitive APFS
+      free_space_in_bytes: 2676067762176
+      ignore_ownership: 'yes'
+      mount_point: /Volumes/Bluebox
+      physical_drive:
+        device_name: My Passport 25E2
+        is_internal_disk: 'no'
+        media_name: AppleAPFSMedia
+        partition_map_type: unknown_partition_map_type
+        protocol: USB
+      size_in_bytes: 3000212914176
+      volume_uuid: B3EFF6CE-65FF-4545-9B62-3ADCB4061C2C
+      writable: 'yes'
+    - _name: MyDrive
+      bsd_name: disk17s2
+      file_system: Case-sensitive APFS
+      free_space_in_bytes: 2271166566400
+      ignore_ownership: 'no'
+      mount_point: /Volumes/MyDrive
+      physical_drive:
+        device_name: ArmorATD
+        is_internal_disk: 'no'
+        media_name: AppleAPFSMedia
+        medium_type: rotational
+        partition_map_type: unknown_partition_map_type
+        protocol: USB
+      size_in_bytes: 4000542842880
+      volume_uuid: E2340C56-C954-4422-B71A-68910F377974
+      writable: 'yes'
+    - _name: Cypress
+      bsd_name: disk18s1
+      file_system: APFS
+      free_space_in_bytes: 117936128
+      ignore_ownership: 'yes'
+      mount_point: /Volumes/Cypress
+      physical_drive:
+        device_name: Disk Image
+        is_internal_disk: 'no'
+        media_name: AppleAPFSMedia
+        partition_map_type: unknown_partition_map_type
+        protocol: Disk Image
+      size_in_bytes: 255979520
+      volume_uuid: EF0FE7D9-0C64-428A-9AEF-6A6899F96E27
+      writable: 'yes'
+    - _name: Macintosh HD
+      bsd_name: disk3s1s1
+      file_system: APFS
+      free_space_in_bytes: 2863390564352
+      ignore_ownership: 'no'
+      mount_point: /
+      physical_drive:
+        device_name: APPLE SSD AP4096Z
+        is_internal_disk: 'yes'
+        media_name: AppleAPFSMedia
+        medium_type: ssd
+        partition_map_type: unknown_partition_map_type
+        protocol: Apple Fabric
+        smart_status: Verified
+      size_in_bytes: 3996329328640
+      volume_uuid: C0CFD349-1DD2-409A-B765-C33BE56B43D8
+      writable: 'no'
+    - _name: CedarBox
+      bsd_name: disk8s2
+      file_system: Journaled HFS+
+      free_space_in_bytes: 1618401996800
+      ignore_ownership: 'yes'
+      mount_point: /Volumes/CedarBox
+      physical_drive:
+        device_name: My Book 1234
+        is_internal_disk: 'no'
+        media_name: WD My Book 1234 Media
+        partition_map_type: guid_partition_map_type
+        protocol: USB
+      size_in_bytes: 3000214970368
+      volume_uuid: 5ADAD698-026F-3970-9245-A05DDE814C78
+      writable: 'yes'
+    - _name: OrangeBox
+      bsd_name: disk15s2
+      file_system: Case-sensitive Journaled HFS+
+      free_space_in_bytes: 1443732856832
+      ignore_ownership: 'no'
+      mount_point: /Volumes/OrangeBox
+      physical_drive:
+        device_name: Rugged Mini USB3
+        is_internal_disk: 'no'
+        media_name: LaCie Rugged Mini USB3 Media
+        partition_map_type: guid_partition_map_type
+        protocol: USB
+      size_in_bytes: 2000054960128
+      volume_uuid: EE3A1560-F03F-3E4D-8BAC-01727D2CDA93
+      writable: 'yes'
+  sysctl_hw: "hw.ncpu: 12\nhw.byteorder: 1234\nhw.memsize: 51539607552\nhw.activecpu:\
+    \ 12\nhw.perflevel0.physicalcpu: 8\nhw.perflevel0.physicalcpu_max: 8\nhw.perflevel0.logicalcpu:\
+    \ 8\nhw.perflevel0.logicalcpu_max: 8\nhw.perflevel0.l1icachesize: 196608\nhw.perflevel0.l1dcachesize:\
+    \ 131072\nhw.perflevel0.l2cachesize: 16777216\nhw.perflevel0.cpusperl2: 4\nhw.perflevel0.name:\
+    \ Performance\nhw.perflevel1.physicalcpu: 4\nhw.perflevel1.physicalcpu_max: 4\n\
+    hw.perflevel1.logicalcpu: 4\nhw.perflevel1.logicalcpu_max: 4\nhw.perflevel1.l1icachesize:\
+    \ 131072\nhw.perflevel1.l1dcachesize: 65536\nhw.perflevel1.l2cachesize: 4194304\n\
+    hw.perflevel1.cpusperl2: 4\nhw.perflevel1.name: Efficiency\nhw.optional.arm.FEAT_CRC32:\
+    \ 1\nhw.optional.arm.FEAT_FlagM: 1\nhw.optional.arm.FEAT_FlagM2: 1\nhw.optional.arm.FEAT_FHM:\
+    \ 1\nhw.optional.arm.FEAT_DotProd: 1\nhw.optional.arm.FEAT_SHA3: 1\nhw.optional.arm.FEAT_RDM:\
+    \ 1\nhw.optional.arm.FEAT_LSE: 1\nhw.optional.arm.FEAT_SHA256: 1\nhw.optional.arm.FEAT_SHA512:\
+    \ 1\nhw.optional.arm.FEAT_SHA1: 1\nhw.optional.arm.FEAT_AES: 1\nhw.optional.arm.FEAT_PMULL:\
+    \ 1\nhw.optional.arm.FEAT_SPECRES: 0\nhw.optional.arm.FEAT_SPECRES2: 0\nhw.optional.arm.FEAT_SB:\
+    \ 1\nhw.optional.arm.FEAT_FRINTTS: 1\nhw.optional.arm.FEAT_PACIMP: 1\nhw.optional.arm.FEAT_LRCPC:\
+    \ 1\nhw.optional.arm.FEAT_LRCPC2: 1\nhw.optional.arm.FEAT_FCMA: 1\nhw.optional.arm.FEAT_JSCVT:\
+    \ 1\nhw.optional.arm.FEAT_PAuth: 1\nhw.optional.arm.FEAT_PAuth2: 1\nhw.optional.arm.FEAT_FPAC:\
+    \ 1\nhw.optional.arm.FEAT_FPACCOMBINE: 1\nhw.optional.arm.FEAT_DPB: 1\nhw.optional.arm.FEAT_DPB2:\
+    \ 1\nhw.optional.arm.FEAT_BF16: 1\nhw.optional.arm.FEAT_EBF16: 0\nhw.optional.arm.FEAT_I8MM:\
+    \ 1\nhw.optional.arm.FEAT_WFxT: 1\nhw.optional.arm.FEAT_RPRES: 1\nhw.optional.arm.FEAT_CSSC:\
+    \ 0\nhw.optional.arm.FEAT_HBC: 0\nhw.optional.arm.FEAT_ECV: 1\nhw.optional.arm.FEAT_AFP:\
+    \ 1\nhw.optional.arm.FEAT_LSE2: 1\nhw.optional.arm.FEAT_CSV2: 1\nhw.optional.arm.FEAT_CSV3:\
+    \ 1\nhw.optional.arm.FEAT_DIT: 1\nhw.optional.arm.AdvSIMD: 1\nhw.optional.arm.AdvSIMD_HPFPCvt:\
+    \ 1\nhw.optional.arm.FEAT_FP16: 1\nhw.optional.arm.FEAT_SSBS: 0\nhw.optional.arm.FEAT_BTI:\
+    \ 1\nhw.optional.arm.FEAT_SME: 1\nhw.optional.arm.FEAT_SME2: 1\nhw.optional.arm.SME_F32F32:\
+    \ 1\nhw.optional.arm.SME_BI32I32: 1\nhw.optional.arm.SME_B16F32: 1\nhw.optional.arm.SME_F16F32:\
+    \ 1\nhw.optional.arm.SME_I8I32: 1\nhw.optional.arm.SME_I16I32: 1\nhw.optional.arm.FEAT_SME_F64F64:\
+    \ 1\nhw.optional.arm.FEAT_SME_I16I64: 1\nhw.optional.arm.FP_SyncExceptions: 1\n\
+    hw.optional.arm.caps: 1152375837601820671\nhw.optional.arm.sme_max_svl_b: 64\n\
+    hw.optional.floatingpoint: 1\nhw.optional.neon: 1\nhw.optional.neon_hpfp: 1\n\
+    hw.optional.neon_fp16: 1\nhw.optional.armv8_crc32: 1\nhw.optional.armv8_gpi: 1\n\
+    hw.optional.armv8_1_atomics: 1\nhw.optional.armv8_2_fhm: 1\nhw.optional.armv8_2_sha512:\
+    \ 1\nhw.optional.armv8_2_sha3: 1\nhw.optional.armv8_3_compnum: 1\nhw.optional.watchpoint:\
+    \ 4\nhw.optional.breakpoint: 6\nhw.optional.ucnormal_mem: 1\nhw.optional.arm64:\
+    \ 1\nhw.features.allows_security_research: 0\nhw.physicalcpu: 12\nhw.physicalcpu_max:\
+    \ 12\nhw.logicalcpu: 12\nhw.logicalcpu_max: 12\nhw.cputype: 16777228\nhw.cpusubtype:\
+    \ 2\nhw.cpu64bit_capable: 1\nhw.cpufamily: 399882554\nhw.cpusubfamily: 4\nhw.cacheconfig:\
+    \ 12 1 4 0 0 0 0 0 0 0\nhw.cachesize: 3217866752 65536 4194304 0 0 0 0 0 0 0\n\
+    hw.pagesize: 16384\nhw.pagesize32: 16384\nhw.cachelinesize: 128\nhw.l1icachesize:\
+    \ 131072\nhw.l1dcachesize: 65536\nhw.l2cachesize: 4194304\nhw.tbfrequency: 24000000\n\
+    hw.memsize_usable: 50462507008\nhw.packages: 1\nhw.osenvironment: \nhw.ephemeral_storage:\
+    \ 0\nhw.use_recovery_securityd: 0\nhw.use_kernelmanagerd: 1\nhw.serialdebugmode:\
+    \ 0\nhw.nperflevels: 2\nhw.targettype: J773s"
+  system_hardware:
+    SPHardwareDataType:
+    - _name: hardware_overview
+      activation_lock_status: activation_lock_enabled
+      boot_rom_version: 11881.121.1
+      chip_type: Apple M4 Pro
+      machine_model: Mac16,11
+      machine_name: Mac mini
+      model_number: Z1JV000NPLL/A
+      number_processors: proc 12:8:4
+      os_loader_version: 11881.121.1
+      physical_memory: 48 GB
+      platform_UUID: 3987802F-C7DF-58D0-B1F6-917C44E7941A
+      provisioning_UDID: 00006040-000C20823E92801C
+      serial_number: DJT6CMFDWT
+metadata:
+  collected_at: '2025-06-08T15:14:11.242163'
+  collector_version: 1.0.0
+  hostname: control-node
