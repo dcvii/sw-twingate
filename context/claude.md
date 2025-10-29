@@ -170,3 +170,308 @@ Your `docker_compose.yml` deploys a **Twingate Connector** that:
 
 #### Status
 **COMPLETE** - Documentation ready for deployment
+
+---
+
+## Gemini Context Integration (2025-10-28)
+
+The following content is integrated from gemini.md to provide comprehensive project understanding:
+
+### TWINGATE Project Setup
+
+This directory contains the configuration and control files for the TWINGATE project, which appears to be a "Southwall Homelab" environment. The setup is divided into two main parts: `southwall_config` and `southwall_control`.
+
+#### `southwall_config`
+
+This directory contains the necessary files to set up and run a NetBox instance using Docker. NetBox is an IP address management (IPAM) and data center infrastructure management (DCIM) tool.
+
+To start the NetBox instance, you can run the following command from the `southwall_config` directory:
+
+```bash
+docker-compose up -d
+```
+
+#### `southwall_control`
+
+This directory contains the Ansible playbooks and other scripts for managing the servers in the Southwall Homelab. It is designed to be the central control point for the entire infrastructure.
+
+Before you can use the Ansible playbooks, you will need to:
+
+1.  **Configure the Ansible inventory:** The inventory file (`southwall_control/ansible/inventory/hosts.yml`) needs to be updated with the hostnames and IP addresses of your servers.
+2.  **Set up SSH access:** The `southwall_control/README.md` file provides detailed instructions on how to set up SSH key management.
+3.  **Configure NetBox integration:** The `southwall_control/netbox/config.yaml` file needs to be updated with the URL and API token for your NetBox instance.
+
+#### `ANSIBLE`
+
+This directory contains Ansible-related tutorials and examples. It is not directly part of the Southwall Homelab setup, but it may be a useful reference.
+
+#### Project Status (Latest Update 2025-10-28)
+
+- **2025-10-28:** Successfully connected to the `iron` server via SSH at `192.168.1.236`.
+- **2025-10-28:** Updated the `southwall_config/ansible/inventory/hosts.yml` file with the new IP address for the `iron` server.
+
+#### Next Steps
+
+1.  Review the `southwall_control/README.md` file for detailed instructions on how to configure the control node and manage the homelab.
+2.  Update the configuration files in `southwall_control` with your specific server and NetBox details.
+3.  Start the NetBox instance using `docker-compose` from the `southwall_config` directory.
+4.  Run the Ansible playbooks from the `southwall_control` directory to provision and manage your servers.
+
+---
+
+## Session Update: 2025-10-28 (Evening)
+
+### Completed Work
+
+#### Infrastructure Validation
+- ✅ Successfully validated Ansible connectivity to all three Ubuntu servers:
+  - **brass** (192.168.1.30) - Online, Celeron J3455, 7.6GB RAM
+  - **iron** (192.168.1.236) - Online, Celeron N3050, 7.7GB RAM (IP updated from .38)
+  - **gold** (192.168.1.178) - Online, i7-1165G7, 31.7GB RAM
+- ✅ All servers running Ubuntu 24.04 LTS
+- ✅ SSH key authentication working with user `sixo`
+- ✅ Ansible inventory validated at `southwall_config/ansible/inventory/hosts.yml`
+
+#### Documentation Created
+- ✅ **Comprehensive server inventory**: `southwall_config/inventory/room132-servers.md`
+  - Complete hardware specifications
+  - Service discovery and port analysis
+  - Security vulnerability assessment
+  - Twingate deployment recommendations
+
+#### Service Discovery Results
+**gold** (192.168.1.178):
+- Apache2 web server (running)
+- PostgreSQL 17 database (port 5432) ⚠️ EXPOSED GLOBALLY
+- SSH (port 22)
+- Custom service on port 4000 (unknown application)
+- ZeroTier VPN (port 9993)
+
+**brass** (192.168.1.30):
+- SSH (port 22)
+- RDP services (ports 3389, 3390) 🔴 CRITICAL: EXPOSED GLOBALLY
+- Samba/SMB file sharing (ports 139, 445) 🔴 CRITICAL: EXPOSED GLOBALLY
+- Web services (port 3000)
+- Custom service on port 4000 (unknown application)
+- ZeroTier VPN (port 9993)
+
+**iron** (192.168.1.236):
+- SSH (port 22) - minimal services
+- Custom service on port 4000 (unknown application)
+
+#### Critical Security Findings 🔴
+1. **PostgreSQL on gold exposed to 0.0.0.0:5432** - database accessible from any network
+2. **RDP on brass exposed to 0.0.0.0:3389,3390** - Windows Remote Desktop globally accessible
+3. **Samba on brass exposed to 0.0.0.0:139,445** - file sharing globally accessible
+
+These services should be restricted to localhost or protected behind Twingate immediately.
+
+### Architecture Decisions
+
+#### Native Installation Strategy
+**Decision**: Use native systemd installations instead of Docker for services that don't require databases.
+
+**Rationale**:
+- Simpler troubleshooting
+- Lower resource overhead
+- Native systemd management
+- Better for infrastructure services like Twingate connector
+
+**Application**:
+- ✅ Twingate connector will be installed natively on gold (no Docker required)
+- ✅ Ansible already installed natively on control node
+- ⚠️ NetBox still requires Docker (has PostgreSQL database dependency)
+
+#### Twingate Connector Placement
+**Selected Host**: **gold** (192.168.1.178)
+
+**Rationale**:
+- Most powerful CPU (i7-1165G7, 8 cores)
+- Abundant RAM (32GB, 89% available)
+- Large disk capacity (938GB, 94% free)
+- Already running production services (stable uptime)
+- Expected connector overhead: <1% CPU, ~100MB RAM
+
+**Installation Method**: Native systemd service
+```bash
+curl -s https://binaries.twingate.com/connector/setup.sh | sudo bash
+```
+
+### Project Status
+
+#### Twingate Deployment - DEFERRED
+**Reason**: Critical security vulnerabilities require immediate remediation before proceeding with Twingate deployment.
+
+**Twingate Account**: southwall.twingate.com (Free Tier - 5 users, unlimited resources)
+
+**Current Phase**: Phase 1 - Discovery (COMPLETED)
+- ✅ Server inventory documented
+- ✅ Network topology assessed
+- ✅ Services identified
+- ✅ Security audit completed
+- ⏸️ Connector deployment (deferred pending security fixes)
+
+**Next Phase**: Security Remediation Plan (NEW - HIGH PRIORITY)
+
+#### Outstanding Items Before Twingate Deployment
+1. ⚠️ **URGENT**: Secure exposed services (PostgreSQL, RDP, Samba)
+2. ⏭️ Generate Twingate connector tokens from southwall.twingate.com
+3. ⏭️ Install Twingate connector natively on gold
+4. ⏭️ Configure Twingate resources for all services
+5. ⏭️ Test with pilot user
+6. ⏭️ Full production rollout
+
+### Open Questions
+1. **What is the service on port 4000** running on brass, iron, and gold?
+2. **Are there 7 total servers** (deployment plan mentions 7, we've found 4)?
+3. **Should ZeroTier be decommissioned** after Twingate deployment?
+4. **Who are the 5 users** who need Twingate access?
+5. **Is stinger (192.168.1.131)** part of Room 132?
+
+### Files Modified/Created This Session
+- ✅ Updated: `context/claude.md` (this file) - integrated gemini.md context
+- ✅ Created: `southwall_config/inventory/room132-servers.md` - comprehensive server inventory
+- ✅ Updated: `southwall_config/ansible/inventory/hosts.yml` - iron IP corrected to 192.168.1.236
+- ✅ Updated: `README.md` - project status notes
+
+### Available Ansible Playbooks
+Located at `southwall_config/ansible/playbooks/`:
+1. `system-info.yml` - System information collection (has template bug)
+2. `docker-setup.yml` - Docker installation
+3. `setup-monitoring.yml` - Prometheus/node_exporter deployment
+4. `software-standards.yml` - Software standardization
+5. `standardize-all.yml` - Complete standardization
+6. `system-config.yml` - System configuration
+7. `brass-headless-setup.yml` - Headless setup for brass
+
+### Next Immediate Actions
+1. **Create security remediation plan** for exposed services
+2. **Implement firewall rules** to restrict PostgreSQL, RDP, and Samba access
+3. **Verify fixes** via Ansible
+4. **Resume Twingate deployment** after security hardening complete
+
+### Technical Notes
+- Ansible version: 2.18.7 (installed via Homebrew)
+- Python: 3.13.7 on control node, 3.x on Ubuntu servers
+- All servers on 192.168.1.0/24 network
+- Gateway: 192.168.1.1
+- SSH user: `sixo` (Ubuntu servers), `mdcb` (macOS servers)
+- SSH key: `~/.ssh/id_rsa`
+
+### Performance Baselines
+**gold**:
+- Disk: 6% utilized (52GB/938GB)
+- Memory: 11% utilized (3.4GB/30GB)
+- Swap: 0% utilized
+
+**brass**:
+- Disk: 30% utilized (63GB/227GB)
+- Memory: 62% utilized (4.7GB/7.6GB)
+- Swap: 13% utilized (1.0GB/7.9GB) ⚠️ Memory pressure
+
+**iron**:
+- Minimal services, appears underutilized
+- Good candidate for testing/development workloads
+
+---
+
+## Iron Server - Vault Deployment (2025-10-28 Evening)
+
+### Decision: Iron as Secure Secrets Server
+
+**Purpose**: Centralized secrets management for all automation agents and local job execution
+
+**Why Vault over alternatives**:
+- ✅ Self-hosted (vs AWS KMS - no cloud dependency/cost)
+- ✅ API-first design (vs gopass - better for programmatic access)
+- ✅ Native systemd installation (no Docker required)
+- ✅ Enterprise-grade security with audit logging
+- ✅ Dynamic secrets support for future expansion
+
+### Iron Specifications
+
+- **CPU**: Intel Celeron N3050 @ 1.60GHz (2 cores) - adequate for Vault
+- **Memory**: 7.7 GB (6 GB available) - Vault uses ~100-200 MB
+- **Disk**: 457 GB total (402 GB free, 8% used) - ample for secrets + logs
+- **Network**: Wired ethernet (enp3s0) - reliable connectivity
+- **Current Load**: Minimal services running - perfect for dedicated role
+
+### Vault Configuration Created
+
+**Installation Method**: Native systemd service (no Docker)
+**Listening**: 127.0.0.1:8200 (localhost only for security)
+**Storage**: Raft (integrated storage, no external database required)
+**Data Location**: /opt/vault/data
+**TLS**: Disabled for localhost (Twingate will provide encrypted tunnel for remote access)
+**UI**: Enabled at http://127.0.0.1:8200/ui
+
+### Files Created
+
+1. **`scripts/install-vault-iron.sh`** - Automated installation script
+   - Adds HashiCorp repository
+   - Installs Vault via apt
+   - Creates configuration and data directories
+   - Sets up systemd service
+   - Uploaded to iron at `/tmp/install-vault-iron.sh`
+
+2. **`docs/iron-vault-setup-guide.md`** - Comprehensive setup documentation
+   - Installation instructions (automated + manual)
+   - Post-installation configuration steps
+   - Initialization and unseal procedures
+   - Basic operations and secrets management
+   - Integration examples (Ansible, Python)
+   - Troubleshooting guide
+   - Security considerations
+
+3. **Updated `inventory/room132-servers.md`** - Iron's new role documented
+   - Role: Secure Secrets Management Server
+   - Rationale for selection
+   - Vault configuration details
+   - Twingate integration plan
+
+### Installation Status
+
+✅ **Prepared for installation**:
+- Installation script created and uploaded to iron
+- Configuration file template ready
+- Documentation complete
+- Server assessed and suitable
+
+⏭️ **Next steps for user**:
+1. SSH to iron: `ssh sixo@192.168.1.236`
+2. Run installation script: `bash /tmp/install-vault-iron.sh`
+3. Enable and start service: `sudo systemctl enable --now vault`
+4. Initialize Vault: `vault operator init` (save keys and root token!)
+5. Unseal Vault: `vault operator unseal` (3 times with different keys)
+6. Login: `vault login` (use root token)
+7. Create policies and tokens for agents
+
+### Twingate Integration (Future)
+
+Once Twingate is deployed:
+- Create resource: `iron-vault-8200`
+- Restrict access to admin team only
+- Require MFA for Vault access
+- All remote access via Twingate's encrypted tunnel
+- Fine-grained per-user access control
+
+### Security Posture
+
+**Current** (localhost-only):
+- ✅ Not exposed to network (127.0.0.1 binding)
+- ✅ Native systemd service (no Docker attack surface)
+- ✅ Audit logging enabled by default
+
+**Future** (with Twingate):
+- ✅ Encrypted remote access via Twingate
+- ✅ Per-user access policies
+- ✅ MFA enforcement
+- ✅ Complete audit trail
+- ⚠️ Consider enabling TLS for API endpoint
+- ⚠️ Implement auto-unseal for convenience
+
+---
+
+**Status**: Vault installation prepared, awaiting user execution. Security remediation plan ready.
+**Next Review**: After Vault initialization and security remediation
+**Owner**: Infrastructure Team

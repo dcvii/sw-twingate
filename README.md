@@ -1,193 +1,41 @@
-# Twingate Southwall - Zero Trust Network Access
+# TWINGATE Project Setup
 
-## What is This?
+This directory contains the configuration and control files for the TWINGATE project, which appears to be a "Southwall Homelab" environment. The setup is divided into two main parts: `southwall_config` and `southwall_control`.
 
-This is a **Twingate Connector** deployment that enables secure, zero-trust access to your isolated machines without exposing them to the public internet. Think of it as a modern, software-defined perimeter that replaces traditional VPNs.
+## `southwall_config`
 
-## What Does Twingate Do?
+This directory contains the necessary files to set up and run a NetBox instance using Docker. NetBox is an IP address management (IPAM) and data center infrastructure management (DCIM) tool.
 
-Twingate creates a **Zero Trust Network Access (ZTNA)** solution that:
+Before starting the stack, copy `southwall_config/env/netbox.env.example` to `southwall_config/env/netbox.env` and populate the placeholder values with your own secrets. Secrets should **never** be committed—`netbox.env` is now ignored by Git. If you use `direnv`, you can store the sensitive values in a local `.envrc` instead and let it write or template the file.
 
-1. **Isolates your machines** - Resources are completely hidden from the internet
-2. **Controls access** - Only authorized users/devices can reach specific resources
-3. **No public exposure** - No open ports, no attack surface
-4. **Split tunneling** - Only traffic to your resources goes through Twingate (not all traffic like traditional VPNs)
-5. **Identity-based** - Access tied to user identity, not network location
+To start the NetBox instance, you can run the following command from the `southwall_config` directory:
 
-## How It Works
-
-```
-[Your Device] <--encrypted--> [Twingate Cloud] <--encrypted--> [Twingate Connector] <--> [Your Isolated Machines]
-```
-
-1. **Connector** (this deployment): Runs on your network, bridges Twingate cloud to your local resources
-2. **Twingate Cloud**: Orchestrates connections and enforces policies
-3. **Twingate Client**: Installed on devices that need access to your machines
-
-## Current Setup
-
-This directory contains a Docker Compose configuration for deploying a Twingate Connector.
-
-### Configuration File: `docker_compose.yml`
-
-The connector:
-- Runs as a Docker container (`twingate/connector:latest`)
-- Requires network admin capabilities to route traffic
-- Auto-restarts unless manually stopped
-- Labels itself with the hostname for identification
-
-### Required Configuration
-
-You need to set:
-1. **TWINGATE_NETWORK**: Your Twingate network name (format: `yourname.twingate.com`)
-2. **TWINGATE_ACCESS_TOKEN**: Authentication token from Twingate Admin Console
-
-## Getting Started with Twingate Free
-
-### 1. Sign Up
-- Go to https://www.twingate.com/
-- Sign up for free tier (supports up to 5 users, unlimited resources)
-
-### 2. Set Up Your Network
-- Create your network (e.g., `southwall.twingate.com`)
-- Navigate to **Settings > Connectors** in the Twingate Admin Console
-
-### 3. Generate Connector Tokens
-- Click "Add Connector"
-- Choose "Docker" deployment method
-- Copy the access token and refresh token (or use the provided docker-compose snippet)
-
-### 4. Configure This Setup
-Edit `docker_compose.yml` and replace:
-```yaml
-TWINGATE_NETWORK=southwall.twingate.com  # Your actual network
-TWINGATE_ACCESS_TOKEN=<your-token>        # Token from admin console
-```
-
-**Security Note**: Consider using `.envrc` with direnv to manage secrets:
 ```bash
-# .envrc
-export TWINGATE_NETWORK="southwall.twingate.com"
-export TWINGATE_ACCESS_TOKEN="your-access-token-here"
+docker-compose up -d
 ```
 
-### 5. Deploy the Connector
-```bash
-docker-compose -f docker_compose.yml up -d
-```
+## `southwall_control`
 
-### 6. Add Resources
-In Twingate Admin Console:
-- Go to **Resources**
-- Click "Add Resource"
-- Specify which machines/services to expose (e.g., SSH on 192.168.1.100:22)
-- Assign to your connector
-- Set access policies (which users can reach this resource)
+This directory contains the Ansible playbooks and other scripts for managing the servers in the Southwall Homelab. It is designed to be the central control point for the entire infrastructure.
 
-### 7. Install Twingate Client
-On devices that need access:
-- Download client from https://www.twingate.com/download
-- Sign in with your Twingate account
-- Connect to your network
+Before you can use the Ansible playbooks, you will need to:
 
-## Use Cases
+1.  **Configure the Ansible inventory:** The inventory file (`southwall_control/ansible/inventory/hosts.yml`) needs to be updated with the hostnames and IP addresses of your servers.
+2.  **Set up SSH access:** The `southwall_control/README.md` file provides detailed instructions on how to set up SSH key management.
+3.  **Configure NetBox integration:** The `southwall_control/netbox/config.yaml` file needs to be updated with the URL and API token for your NetBox instance.
 
-### Multiple Machine Isolation
-Deploy one connector per location/network segment:
-- **Home Lab**: Connector for your home machines
-- **Remote Server**: Connector at cloud provider
-- **Office**: Connector for office network
+## `ANSIBLE`
 
-Each connector can serve multiple resources behind it.
+This directory contains Ansible-related tutorials and examples. It is not directly part of the Southwall Homelab setup, but it may be a useful reference.
 
-### Example Architecture
-```
-Twingate Network: southwall.twingate.com
-├── Connector: home-lab (this deployment)
-│   ├── Resource: homeserver.local:22 (SSH)
-│   ├── Resource: homeserver.local:80 (HTTP)
-│   └── Resource: nas.local:445 (SMB)
-├── Connector: cloud-us-west
-│   └── Resource: 10.0.1.10:22 (SSH)
-└── Connector: office
-    └── Resource: 192.168.1.0/24 (full subnet)
-```
+## Project Status
 
-## Commands
-
-### Start Connector
-```bash
-docker-compose -f docker_compose.yml up -d
-```
-
-### Check Status
-```bash
-docker ps
-docker logs twingate-connector
-```
-
-### Stop Connector
-```bash
-docker-compose -f docker_compose.yml down
-```
-
-### Update Connector
-```bash
-docker-compose -f docker_compose.yml pull
-docker-compose -f docker_compose.yml up -d
-```
-
-## Twingate Free Tier Limits
-
-- ✅ **5 users** included
-- ✅ **Unlimited resources**
-- ✅ **Unlimited connectors**
-- ✅ **Unlimited networks**
-- ✅ Core ZTNA features
-
-Perfect for personal use, home labs, and small teams.
-
-## Security Features
-
-1. **No open ports**: Resources don't need public IPs or port forwarding
-2. **Least privilege**: Grant access per-resource, per-user
-3. **Audit logs**: See who accessed what and when
-4. **Device posture**: Can require device checks before granting access
-5. **MFA support**: Integrate with your identity provider
-
-## Troubleshooting
-
-### Connector not appearing online
-- Check docker logs: `docker logs twingate-connector`
-- Verify network name and token are correct
-- Ensure outbound HTTPS (443) is allowed on your firewall
-
-### Can't reach resources
-- Verify resource is assigned to this connector in Admin Console
-- Check access policy grants your user permission
-- Ensure connector can reach the resource on your local network
-- Try `docker exec -it twingate-connector ping <resource-ip>`
-
-### DNS issues
-- Connector needs to resolve local hostnames
-- May need to configure custom DNS in docker-compose
+- **2025-10-28:** Successfully connected to the `iron` server via SSH at `192.168.1.236`.
+- **2025-10-28:** Updated the `southwall_config/ansible/inventory/hosts.yml` file with the new IP address for the `iron` server.
 
 ## Next Steps
 
-1. ✅ Configure your network name and token in `docker_compose.yml`
-2. ✅ Deploy the connector with Docker Compose
-3. ✅ Add your first resource in Twingate Admin Console
-4. ✅ Install Twingate Client on your device
-5. ✅ Test access to your isolated machine
-
-## Resources
-
-- [Twingate Documentation](https://docs.twingate.com/)
-- [Connector Setup Guide](https://docs.twingate.com/docs/connectors)
-- [Docker Deployment](https://docs.twingate.com/docs/connector-docker)
-- [Admin Console](https://southwall.twingate.com/admin) (replace with your network)
-
----
-
-**Last Updated**: 2025-10-28
-**Project**: Southwall - Twingate Zero Trust Access
+1.  Review the `southwall_control/README.md` file for detailed instructions on how to configure the control node and manage the homelab.
+2.  Update the configuration files in `southwall_control` with your specific server and NetBox details.
+3.  Start the NetBox instance using `docker-compose` from the `southwall_config` directory.
+4.  Run the Ansible playbooks from the `southwall_control` directory to provision and manage your servers.
