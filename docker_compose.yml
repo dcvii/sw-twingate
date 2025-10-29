@@ -1,0 +1,18 @@
+version: "3.8"
+
+services:
+  twingate-connector:
+    image: twingate/connector:latest
+    container_name: twingate-connector
+    restart: unless-stopped
+    environment:
+      - TWINGATE_NETWORK=<southwall.twingate.com>
+      - TWINGATE_ACCESS_TOKEN=<your-access-token>
+      - TWINGATE_LABEL_HOSTNAME=${HOSTNAME}
+    cap_add:
+      - NET_ADMIN
+    sysctls:
+      - net.ipv4.ip_forward=1
+      - net.ipv6.conf.all.forwarding=1
+    security_opt:
+      - no-new-privileges:true
