@@ -26,10 +26,22 @@ Before you can use the Ansible playbooks, you will need to:
 
 This directory contains Ansible-related tutorials and examples. It is not directly part of the Southwall Homelab setup, but it may be a useful reference.
 
-## Project Status
+## Project Status (Latest Update 2025-10-28 Evening)
 
-- **2025-10-28:** Successfully connected to the `iron` server via SSH at `192.168.1.236`.
-- **2025-10-28:** Updated the `southwall_config/ansible/inventory/hosts.yml` file with the new IP address for the `iron` server.
+**Session Complete**: Infrastructure validated, Vault deployed, NetBox prepared
+
+- **2025-10-28 Evening**: Successfully validated 3 Ubuntu servers (brass, iron, gold) via Ansible
+- **2025-10-28 Evening**: Updated `iron` server IP from 192.168.1.38 to 192.168.1.236 in inventory
+- **2025-10-28 Evening**: Deployed HashiCorp Vault 1.21.0 on iron (native systemd, operational)
+- **2025-10-28 Evening**: Configured Vault with NetBox secrets (7 passwords generated)
+- **2025-10-28 Evening**: Identified 3 critical security vulnerabilities (PostgreSQL, RDP, Samba exposed)
+- **2025-10-28 Evening**: Created comprehensive remediation plan with firewall rules
+- **2025-10-28 Evening**: Designated gold as NetBox host (deployment ready for morning)
+
+**Server Roles Finalized**:
+- **iron** (192.168.1.236): Vault secrets server (dedicated)
+- **gold** (192.168.1.178): Application server + Twingate connector + NetBox host
+- **brass** (192.168.1.30): Desktop services (RDP, file sharing)
 
 ## Next Steps
 
