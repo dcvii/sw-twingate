@@ -10,7 +10,7 @@
 - name: Gather service inventory from all servers
   hosts: all
   gather_facts: yes
-  become: yes
+  become: no  # Most tasks don't need sudo
 
   vars:
     output_dir: "{{ playbook_dir }}/../../inventory/service-snapshots"
@@ -26,7 +26,7 @@
 
     - name: Get listening TCP ports (Linux)
       shell: |
-        ss -tlnp | grep LISTEN | awk '{print $4, $NF}' | sed 's/.*:\([0-9]*\)/\1/' | sort -u
+        ss -tlnp | grep LISTEN | awk '{print $4}' | sed 's/.*://' | grep '^[0-9]' | sort -u
       register: listening_ports_linux
       when: ansible_system == "Linux"
       changed_when: false
@@ -50,7 +50,7 @@
 
     - name: Get Docker containers (if Docker installed)
       shell: |
-        docker ps --format "{{.Names}}|{{.Image}}|{{.Ports}}|{{.Status}}" 2>/dev/null || echo ""
+        docker ps --format "{% raw %}{{.Names}}|{{.Image}}|{{.Ports}}|{{.Status}}{% endraw %}" 2>/dev/null || echo ""
       register: docker_containers
       changed_when: false
       failed_when: false
@@ -83,6 +83,7 @@
         sudo -u postgres psql -t -c "SELECT datname FROM pg_database WHERE datistemplate = false;" 2>/dev/null || echo ""
       register: postgres_databases
       when: ansible_system == "Linux"
+      become: yes
       changed_when: false
       failed_when: false
 

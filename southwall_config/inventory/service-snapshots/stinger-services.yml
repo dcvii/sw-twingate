@@ -1,0 +1,68 @@
+architecture: x86_64
+collected_at: '2025-10-30T01:16:03Z'
+cpu_count: 4
+disk_total_gb: '467.3'
+docker_containers:
+- southwall_config-netbox-1|netboxcommunity/netbox:v4.1|0.0.0.0:8000->8080/tcp, [::]:8000->8080/tcp|Up
+    About an hour (unhealthy)
+- southwall_config-redis-cache-1|redis:7-alpine|6379/tcp|Up About an hour
+- southwall_config-redis-1|redis:7-alpine|6379/tcp|Up About an hour
+- southwall_config-postgres-1|postgres:16-alpine|5432/tcp|Up About an hour
+hostname: stinger
+installed_packages:
+- docker.io 28.2.2-0ubuntu1~24.04.1
+- python3-docker 5.0.3-1ubuntu1.1
+- python3-dockerpty 0.4.1-5
+- vault 1.21.0-1
+ip_address: 192.168.1.131
+kernel: 6.14.0-34-generic
+listening_ports:
+- '22'
+- '43091'
+- '53'
+- '631'
+- '8000'
+- '9993'
+memory_mb: 15774
+os: Ubuntu 24.04
+postgres_databases: []
+postgres_version: ''
+systemd_services:
+- accounts-daemon.service loaded active
+- avahi-daemon.service loaded active
+- bluetooth.service loaded active
+- colord.service loaded active
+- containerd.service loaded active
+- cron.service loaded active
+- cups-browsed.service loaded active
+- cups.service loaded active
+- dbus.service loaded active
+- docker.service loaded active
+- gdm.service loaded active
+- gnome-remote-desktop.service loaded active
+- kerneloops.service loaded active
+- ModemManager.service loaded active
+- NetworkManager.service loaded active
+- polkit.service loaded active
+- power-profiles-daemon.service loaded active
+- rsyslog.service loaded active
+- rtkit-daemon.service loaded active
+- rustdesk.service loaded active
+- snapd.service loaded active
+- ssh.service loaded active
+- switcheroo-control.service loaded active
+- systemd-journald.service loaded active
+- systemd-logind.service loaded active
+- systemd-oomd.service loaded active
+- systemd-resolved.service loaded active
+- systemd-timesyncd.service loaded active
+- systemd-udevd.service loaded active
+- thermald.service loaded active
+- twingate-connector.service loaded active
+- udisks2.service loaded active
+- unattended-upgrades.service loaded active
+- upower.service loaded active
+- user@1000.service loaded active
+- user@120.service loaded active
+- wpa_supplicant.service loaded active
+- zerotier-one.service loaded active

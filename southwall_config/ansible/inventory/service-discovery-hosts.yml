@@ -1,0 +1,53 @@
+---
+# Simple inventory for service discovery (no encrypted vars needed)
+# Uses SSH keys for authentication, sudo without password where configured
+
+all:
+  children:
+    ubuntu_servers:
+      hosts:
+        gold:
+          ansible_host: 192.168.1.178
+          ansible_user: sixo
+          ansible_ssh_private_key_file: ~/.ssh/id_rsa
+        iron:
+          ansible_host: 192.168.1.236
+          ansible_user: sixo
+          ansible_ssh_private_key_file: ~/.ssh/id_rsa
+        brass:
+          ansible_host: 192.168.1.30
+          ansible_user: sixo
+          ansible_ssh_private_key_file: ~/.ssh/id_rsa
+        stinger:
+          ansible_host: 192.168.1.131
+          ansible_user: sixo
+          ansible_ssh_private_key_file: ~/.ssh/id_rsa
+      vars:
+        ansible_python_interpreter: /usr/bin/python3
+        ansible_become: no
+        ansible_become_method: sudo
+        ansible_become_user: root
+
+    macos_servers:
+      hosts:
+        kopis:
+          ansible_host: 192.168.1.182
+          ansible_user: mdcb
+          ansible_ssh_private_key_file: ~/.ssh/id_rsa
+        gladius:
+          ansible_host: 192.168.1.136
+          ansible_user: mdcb
+          ansible_ssh_private_key_file: ~/.ssh/id_rsa
+        # mace: local machine, use ansible_connection: local if needed
+      vars:
+        ansible_python_interpreter: /usr/bin/python3
+        ansible_become: no
+        ansible_become_method: sudo
+        ansible_become_user: root
+
+    homelab:
+      children:
+        ubuntu_servers:
+        macos_servers:
+      vars:
+        ansible_ssh_common_args: '-o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null'

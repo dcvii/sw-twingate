@@ -1,0 +1,62 @@
+architecture: x86_64
+collected_at: '2025-10-30T01:16:04Z'
+cpu_count: 2
+disk_total_gb: '456.9'
+docker_containers: []
+hostname: iron
+installed_packages:
+- vault 1.21.0-1
+ip_address: 192.168.1.236
+kernel: 6.8.0-86-generic
+listening_ports:
+- '12001'
+- '22'
+- '22019'
+- '22020'
+- '4000'
+- '53'
+- '631'
+- '7001'
+- '8200'
+- '8201'
+memory_mb: 7861
+os: Ubuntu 24.04
+postgres_databases: []
+postgres_version: ''
+systemd_services:
+- accounts-daemon.service loaded active
+- avahi-daemon.service loaded active
+- bluetooth.service loaded active
+- colord.service loaded active
+- cron.service loaded active
+- cups-browsed.service loaded active
+- cups.service loaded active
+- dbus.service loaded active
+- fwupd.service loaded active
+- gdm.service loaded active
+- gnome-remote-desktop.service loaded active
+- kerneloops.service loaded active
+- ModemManager.service loaded active
+- NetworkManager.service loaded active
+- nxserver.service loaded active
+- polkit.service loaded active
+- power-profiles-daemon.service loaded active
+- rsyslog.service loaded active
+- rtkit-daemon.service loaded active
+- snapd.service loaded active
+- ssh.service loaded active
+- switcheroo-control.service loaded active
+- systemd-journald.service loaded active
+- systemd-logind.service loaded active
+- systemd-oomd.service loaded active
+- systemd-resolved.service loaded active
+- systemd-timesyncd.service loaded active
+- systemd-udevd.service loaded active
+- thermald.service loaded active
+- udisks2.service loaded active
+- unattended-upgrades.service loaded active
+- upower.service loaded active
+- user@1000.service loaded active
+- user@127.service loaded active
+- vault.service loaded active
+- wpa_supplicant.service loaded active
