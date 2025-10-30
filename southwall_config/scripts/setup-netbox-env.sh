@@ -64,11 +64,19 @@ echo ""
 # Retrieve NetBox API token from Vault
 echo -e "Retrieving NetBox API token from Vault..."
 
-NETBOX_TOKEN=$(vault kv get -field=SUPERUSER_API_TOKEN kv/netbox/config 2>/dev/null)
+# Try write-enabled token first (for API automation)
+NETBOX_TOKEN=$(vault kv get -field=token kv/api-tokens/netbox-write 2>/dev/null)
+
+if [ -z "$NETBOX_TOKEN" ]; then
+    echo -e "${YELLOW}Write token not found, trying superuser token...${NC}"
+    NETBOX_TOKEN=$(vault kv get -field=superuser_api_token kv/netbox/config 2>/dev/null)
+fi
 
 if [ -z "$NETBOX_TOKEN" ]; then
     echo -e "${RED}Error: Could not retrieve NetBox token from Vault${NC}"
-    echo "Expected path: kv/netbox/config (field: SUPERUSER_API_TOKEN)"
+    echo "Expected paths:"
+    echo "  - kv/api-tokens/netbox-write (field: token) - write-enabled token"
+    echo "  - kv/netbox/config (field: superuser_api_token) - read-only token"
     return 1 2>/dev/null || exit 1
 fi
 
