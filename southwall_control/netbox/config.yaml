@@ -1,4 +1,4 @@
 default_site: southwall
 default_tenant: homelab
-token: your-api-token-here
-url: https://your-netbox-instance.com
+token: ${NETBOX_TOKEN}  # Retrieved from Vault: vault kv get -field=SUPERUSER_API_TOKEN kv/netbox/config
+url: http://192.168.1.131:8000
