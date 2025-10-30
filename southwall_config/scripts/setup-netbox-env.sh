@@ -14,7 +14,11 @@
 #   - VAULT_TOKEN set or valid vault login
 #
 
-set -e
+# Don't use set -e when sourced, as it will exit the user's shell on error
+if [[ "${BASH_SOURCE[0]}" == "${0}" ]]; then
+    # Script is being executed, not sourced
+    set -e
+fi
 
 # Colors
 GREEN='\033[0;32m'
@@ -32,8 +36,8 @@ echo ""
 # Check if vault CLI exists
 if ! command -v vault &> /dev/null; then
     echo -e "${RED}Error: vault CLI not found${NC}"
-    echo "Install with: brew install vault"
-    exit 1
+    echo "Install with: brew install hashicorp/tap/vault"
+    return 1 2>/dev/null || exit 1
 fi
 
 # Set Vault address
@@ -44,7 +48,7 @@ echo -e "Vault address: ${YELLOW}$VAULT_ADDR${NC}"
 if ! vault status &>/dev/null; then
     echo -e "${RED}Error: Cannot connect to Vault at $VAULT_ADDR${NC}"
     echo "Ensure Vault is running and accessible"
-    exit 1
+    return 1 2>/dev/null || exit 1
 fi
 
 # Check if authenticated
@@ -65,7 +69,7 @@ NETBOX_TOKEN=$(vault kv get -field=SUPERUSER_API_TOKEN kv/netbox/config 2>/dev/n
 if [ -z "$NETBOX_TOKEN" ]; then
     echo -e "${RED}Error: Could not retrieve NetBox token from Vault${NC}"
     echo "Expected path: kv/netbox/config (field: SUPERUSER_API_TOKEN)"
-    exit 1
+    return 1 2>/dev/null || exit 1
 fi
 
 echo -e "${GREEN}✓ Retrieved NetBox API token${NC}"
