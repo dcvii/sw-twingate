@@ -1,0 +1,15 @@
+field	required	accesso	desc
+address		—	IPv4 or IPv6 address (with mask)
+status		—	Operational status 
+vrf	—	name	Assigned VRF
+tenant	—	name	Assigned tenant
+role	—	—	Functional role 
+device	—	name	Parent device of assigned interface (if any)
+virtual_machine	—	name	Parent VM of assigned interface (if any)
+interface	—	name	Assigned interface
+is_primary	—	—	Make this the primary IP for the assined device
+Specify true or false
+is_oob	—	—	Designate this as the out-of-band IP address for the assigned device
+Specify true or false
+dns_name	—	—	Hostname or FQDN (not case-sensitive)
+descrip

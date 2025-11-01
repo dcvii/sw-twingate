@@ -1,0 +1,8 @@
+address,status,vrf,tenant,role,device,virtual_machine,interface,is_primary,is_oob,dns_name,description,comments,tags
+192.168.1.178/24,active,,,,"gold",,wlo1,true,false,gold.local,Ubuntu 24.04 - Application & Database Server,Intel i7-1165G7 8-core 32GB RAM - Primary services host,ubuntu
+192.168.1.236/24,active,,,,"iron",,enp3s0,true,false,iron.local,Ubuntu 24.04 - HashiCorp Vault Server,Intel Celeron N3050 2-core 8GB RAM - Secrets management,ubuntu
+192.168.1.30/24,active,,,,"brass",,enp3s0,true,false,brass.local,Ubuntu 24.04 - Desktop Services & Remote Access,Intel Celeron J3455 4-core 8GB RAM - RDP and file sharing,ubuntu
+192.168.1.131/24,active,,,,"stinger",,,,true,false,stinger.local,Ubuntu 24.04 - Purpose TBD,Needs validation and role assignment,ubuntu
+192.168.1.182/24,active,,,,"kopis",,en0,true,false,kopis.local,macOS Sequoia - Control Node,Secondary control node,macos
+192.168.1.136/24,active,,,,"gladius",,en0,true,false,gladius.local,macOS Sequoia,macOS server,macos
+192.168.1.226/24,active,,,,"mace",,en0,true,false,mace.local,macOS Sequoia - Primary Control Node,Primary control node - local connection,macos
