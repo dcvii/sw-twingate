@@ -321,12 +321,30 @@ curl -s https://binaries.twingate.com/connector/setup.sh | sudo bash
 5. ⏭️ Test with pilot user
 6. ⏭️ Full production rollout
 
-### Open Questions
-1. **What is the service on port 4000** running on brass, iron, and gold?
-2. **Are there 7 total servers** (deployment plan mentions 7, we've found 4)?
-3. **Should ZeroTier be decommissioned** after Twingate deployment?
-4. **Who are the 5 users** who need Twingate access?
-5. **Is stinger (192.168.1.131)** part of Room 132?
+### Questions Answered (2025-11-01)
+
+1. **What is the service on port 4000?** - ✅ **NoMachine NX Server** (nxserver.service)
+   - Remote desktop solution running on brass, iron, and gold
+   - Alternative to traditional VNC/RDP
+   - Ports: 4000 (TCP/UDP), 7001, 12001, 25001 (various NX services)
+
+2. **Are there 7 total servers?** - ✅ **YES - 7 servers total**
+   - **Ubuntu servers (4)**: brass, iron, gold, stinger
+   - **macOS servers (3)**: mace, kopis, gladius
+   - Full infrastructure now documented
+
+3. **Should ZeroTier be decommissioned?** - ✅ **YES, decommission ZeroTier**
+   - Running on brass and gold (zerotier-one.service)
+   - Will be replaced by Twingate (cleaner, more secure)
+   - Decommission after Twingate is fully operational
+
+4. **Who are the 5 users?** - ✅ **Currently just you (mdcb/sixo)**
+   - Other users not yet participating
+   - Free tier supports up to 5 users when needed
+
+5. **Is stinger part of Room 132?** - ✅ **YES**
+   - stinger (192.168.1.131): NetBox host
+   - Running NetBox IPAM/DCIM system for infrastructure management
 
 ### Files Modified/Created This Session
 - ✅ Updated: `context/claude.md` (this file) - integrated gemini.md context
@@ -507,6 +525,122 @@ Once Twingate is deployed:
 **Status**: Vault operational. NetBox secrets configured. Ready for security remediation and deployment.
 **Next Review**: Morning session - security remediation and NetBox deployment
 **Owner**: Infrastructure Team
+
+---
+
+## Complete Infrastructure Inventory (2025-11-01)
+
+### All 7 Servers Documented
+
+#### Ubuntu Servers (4 servers)
+
+**brass** (192.168.1.30) - Desktop Services
+- CPU: Intel Celeron J3455 (4 cores @ 1.50GHz)
+- RAM: 7.8 GB (62% utilized, using swap)
+- Disk: 226 GB (30% used)
+- OS: Ubuntu 24.04 LTS, kernel 6.8.0-71
+- Services: SSH, RDP (3389/3390), Samba (139/445), NoMachine NX, Grafana, Algorand, ZeroTier
+- Role: Remote desktop and file sharing
+- Security: 🔴 CRITICAL - RDP and Samba exposed globally
+
+**iron** (192.168.1.236) - Secrets Management
+- CPU: Intel Celeron N3050 (2 cores @ 1.60GHz)
+- RAM: 7.9 GB (21% utilized)
+- Disk: 457 GB (minimal usage)
+- OS: Ubuntu 24.04.2 LTS, kernel 6.8.0-86
+- Services: SSH, HashiCorp Vault (8200/8201), NoMachine NX
+- Role: Dedicated secrets server (Vault 1.21.0)
+- Security: ✅ Vault localhost-only, minimal exposed services
+
+**gold** (192.168.1.178) - Application Server + Twingate Connector
+- CPU: Intel i7-1165G7 (8 cores @ 2.80GHz)
+- RAM: 31.7 GB (11% utilized)
+- Disk: 937 GB NVMe (6% used)
+- OS: Ubuntu 24.04 LTS, kernel 6.8.0-86
+- Services: SSH, Apache2, PostgreSQL 18, NoMachine NX, Docker, Twingate Connector, ZeroTier
+- Role: Primary application server, Twingate connector host, NetBox (planned)
+- Security: 🔴 CRITICAL - PostgreSQL exposed globally on 5432
+- Note: **Twingate connector already installed** (twingate-connector.service active)
+
+**stinger** (192.168.1.131) - NetBox IPAM/DCIM
+- Role: Infrastructure documentation and IPAM
+- Services: SSH, NetBox (8000), PostgreSQL, Redis
+- Status: NetBox operational, serving as source of truth
+
+#### macOS Servers (3 servers)
+
+**mace** (192.168.1.226) - Primary Control Node
+- Model: Mac16,11 (M3 Max)
+- RAM: 48 GB (51.5 GB total)
+- Disk: 3.6 TB (1% used - 2.3 TB free)
+- OS: macOS 26.0.1 (Sequoia)
+- Role: Primary Ansible control node, development workstation
+- User: mdcb
+- Status: Current working machine
+
+**kopis** (192.168.1.182) - Secondary Control Node
+- Model: Mac14,12 (M2)
+- RAM: 32 GB (34.4 GB total)
+- Disk: 926 GB (10% used - 113 GB used)
+- OS: macOS 26.0.1 (Sequoia)
+- Role: Secondary control node, backup workstation
+- User: mdcb
+
+**gladius** (192.168.1.136) - Development Machine
+- Model: Mac16,10 (M4)
+- RAM: 16 GB (17.2 GB total)
+- Disk: 228 GB (18% used - 53 GB free)
+- OS: macOS 26.0.1 (Sequoia)
+- Role: Development and testing
+- User: mdcb
+
+### Infrastructure Summary
+
+**Total Servers**: 7 (4 Ubuntu, 3 macOS)
+**Network**: 192.168.1.0/24
+**Gateway**: 192.168.1.1
+**Management**: Ansible (2.18.7), NetBox on stinger
+**Secrets**: HashiCorp Vault on iron
+**Users**: mdcb (macOS), sixo (Ubuntu)
+
+### Services to Protect with Twingate
+
+**Critical (Currently Exposed)**:
+- brass:3389,3390 - RDP (Remote Desktop)
+- brass:139,445 - Samba (File Sharing)
+- gold:5432 - PostgreSQL
+
+**High Priority**:
+- All:22 - SSH access
+- All:4000 - NoMachine NX remote desktop
+- gold:80 - Apache web server
+- stinger:8000 - NetBox web interface
+- iron:8200 - Vault API
+
+**Services to Decommission**:
+- brass:9993 - ZeroTier (replace with Twingate)
+- gold:9993 - ZeroTier (replace with Twingate)
+
+### ZeroTier Decommission Plan
+
+**Current State**: ZeroTier running on brass and gold (zerotier-one.service)
+
+**Decommission Steps**:
+1. Verify Twingate fully operational with all resources configured
+2. Test all remote access methods via Twingate (SSH, RDP, NX, databases)
+3. Stop ZeroTier services:
+   ```bash
+   ansible ubuntu_servers -i ansible/inventory/hosts.yml -m systemd -a "name=zerotier-one state=stopped enabled=no" --limit brass,gold
+   ```
+4. Uninstall ZeroTier package:
+   ```bash
+   ansible ubuntu_servers -i ansible/inventory/hosts.yml -m apt -a "name=zerotier-one state=absent purge=yes" --limit brass,gold
+   ```
+5. Remove ZeroTier network interfaces and configs
+6. Update firewall rules to remove ZeroTier-specific rules
+7. Document decommission in NetBox
+
+**Timeline**: Execute after Twingate has been stable for 1 week
 
 ---
 

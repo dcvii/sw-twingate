@@ -1,0 +1,124 @@
+---
+# Install RustDesk on Ubuntu servers
+# RustDesk is an open-source remote desktop solution
+# Alternative to NoMachine NX and proprietary RDP solutions
+
+- name: Install RustDesk on Ubuntu servers
+  hosts: ubuntu_servers
+  become: yes
+  gather_facts: yes
+
+  vars:
+    rustdesk_version: "1.2.3"
+    rustdesk_deb_url: "https://github.com/rustdesk/rustdesk/releases/download/{{ rustdesk_version }}/rustdesk-{{ rustdesk_version }}-x86_64.deb"
+
+  tasks:
+    - name: Check if RustDesk is already installed
+      command: dpkg -l rustdesk
+      register: rustdesk_check
+      failed_when: false
+      changed_when: false
+
+    - name: Display RustDesk installation status
+      debug:
+        msg: "RustDesk is already installed"
+      when: rustdesk_check.rc == 0
+
+    - name: Download RustDesk .deb package
+      get_url:
+        url: "{{ rustdesk_deb_url }}"
+        dest: "/tmp/rustdesk-{{ rustdesk_version }}-x86_64.deb"
+        mode: '0644'
+      when: rustdesk_check.rc != 0
+
+    - name: Install RustDesk dependencies
+      apt:
+        name:
+          - libxcb-randr0
+          - libxdo3
+          - libxfixes3
+          - libxcb-shape0
+          - libxcb-xfixes0
+          - libasound2t64
+          - libsystemd0
+          - curl
+          - libva-drm2
+          - libva-x11-2
+          - libvdpau1
+          - libgstreamer1.0-0
+          - libgstreamer-plugins-base1.0-0
+        state: present
+        update_cache: yes
+      when: rustdesk_check.rc != 0
+
+    - name: Install RustDesk from .deb package
+      apt:
+        deb: "/tmp/rustdesk-{{ rustdesk_version }}-x86_64.deb"
+        state: present
+      when: rustdesk_check.rc != 0
+
+    - name: Enable RustDesk service
+      systemd:
+        name: rustdesk
+        enabled: yes
+        state: started
+        daemon_reload: yes
+
+    - name: Wait for RustDesk to start
+      wait_for:
+        timeout: 5
+      delegate_to: localhost
+
+    - name: Check RustDesk service status
+      systemd:
+        name: rustdesk
+      register: rustdesk_service_status
+
+    - name: Display RustDesk service status
+      debug:
+        msg: "RustDesk service is {{ rustdesk_service_status.status.ActiveState }}"
+
+    - name: Check RustDesk listening ports
+      shell: ss -tulnp | grep -E '(rustdesk|21115|21116|21117|21118|21119)' || echo "No RustDesk ports detected yet"
+      register: rustdesk_ports
+      changed_when: false
+
+    - name: Display RustDesk ports
+      debug:
+        var: rustdesk_ports.stdout_lines
+
+    - name: Get RustDesk version
+      command: rustdesk --version
+      register: rustdesk_version_output
+      changed_when: false
+      failed_when: false
+
+    - name: Display installed RustDesk version
+      debug:
+        msg: "Installed RustDesk version: {{ rustdesk_version_output.stdout }}"
+      when: rustdesk_version_output.rc == 0
+
+    - name: Clean up downloaded .deb file
+      file:
+        path: "/tmp/rustdesk-{{ rustdesk_version }}-x86_64.deb"
+        state: absent
+      when: rustdesk_check.rc != 0
+
+    - name: Display RustDesk connection info
+      debug:
+        msg: |
+          RustDesk has been installed successfully!
+
+          To connect:
+          1. Install RustDesk client on your device
+          2. Get the ID from the server: rustdesk --get-id
+          3. Set a password: rustdesk --password <your-password>
+          4. Connect using the ID and password
+
+          Default ports:
+          - 21115-21119 (TCP/UDP) - For peer-to-peer connections
+          - Uses public RustDesk servers by default
+
+          For Twingate integration, you can:
+          - Create Twingate resources for RustDesk ports
+          - Or set up a self-hosted RustDesk server
